@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>题匠 · 家教题库工作台</title>
+<style>
+:root{--ink:#183237;--green:#155b4d;--deep:#123c35;--muted:#506c72;--line:#cad8ce;--paper:#fffefa;--bg:#f1f4ed;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;line-height:1.6;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{border:1px solid var(--line);border-radius:10px;min-height:42px;background:white;color:var(--ink);font-weight:650;padding:7px 13px;cursor:pointer}button:hover:not(:disabled){border-color:var(--green);background:#e1f1e5}button.primary,button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}button.primary:hover:not(:disabled){background:var(--deep)}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #db963f;outline-offset:2px}
+input,textarea,select{width:100%;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}textarea{resize:vertical}h1,h2,h3,p{margin:0}h2{font-size:21px}h3{font-size:16px}.small{font-size:13px;color:var(--muted)}.wrap{max-width:1320px;margin:auto;padding:22px clamp(10px,3vw,36px) 40px}.hero{background:var(--deep);color:#fafff6;border-radius:22px;padding:28px clamp(19px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:20px}.hero .eyebrow{font-size:12px;letter-spacing:.12em;color:#cde0cc;font-weight:700}.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.3;margin:5px 0 9px}.hero p{color:#dcead9;max-width:750px}.badge{white-space:nowrap;padding:10px 15px;border-radius:12px;background:#efb46b;color:#3c2d1a;font-weight:700}.privacy{font-size:13px;margin:14px 2px;color:var(--muted)}.status{padding:11px 14px;border:1px solid #b7d3c2;border-radius:12px;background:#e6f4e8;color:#1e4f40;white-space:pre-wrap;margin:12px 0 16px;min-height:46px}.status.error{background:#fff0ee;border-color:#e5b0ad;color:#9f342d}.toolbar,.section-head,.bulk,.actions,.preview-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{margin-bottom:15px}.section-head{justify-content:space-between;margin-bottom:12px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);align-items:start;gap:16px}.panel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px #26453c0d;padding:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}.stat{padding:8px 12px;border-radius:12px;background:#e9f1e5;font-size:13px;color:var(--muted)}.stat b{font-size:22px;color:var(--green);margin-right:5px}.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-size:13px;font-weight:700;color:var(--muted)}.bulk{align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}.bulk .field{width:115px}.results,.selection{display:flex;flex-direction:column;gap:10px;margin-top:12px}.qcard{display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:start;gap:11px;border:1px solid var(--line);border-radius:13px;background:white;padding:12px}.qcard.chosen{background:#f2faf4;border-color:#6dad91}.qcard input{width:19px;height:19px;accent-color:var(--green);margin-top:5px}.qcard button,.selrow button{min-height:32px;padding:2px 8px;font-size:12px}.stem{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.source{overflow-wrap:anywhere}.chips,.counts{display:flex;gap:5px;flex-wrap:wrap}.chip{background:#e7f0e6;color:var(--green);border-radius:99px;font-weight:700;font-size:11px;padding:2px 8px}.chip.kind{background:#f8e7cf;color:#714b1a}.aside{position:sticky;top:12px}.selrow{display:flex;gap:7px;align-items:start;border-radius:10px;border:1px solid var(--line);padding:9px;background:white}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.selrow p{font-size:12px;color:var(--muted)}.empty{padding:18px;text-align:center;color:var(--muted);background:#edf2e9;border-radius:12px}.full{margin-top:16px}.editor summary{cursor:pointer;font-size:18px;font-weight:700}.editor[open] summary{margin-bottom:10px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.spanall{grid-column:1/-1}.tsv-import{margin-bottom:16px}.tsv-import .status{margin:10px 0;overflow-wrap:anywhere}.tsv-review{max-height:320px;max-height:min(320px,45vh);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:white;padding:10px 12px;overflow-wrap:anywhere}.tsv-review ol{padding-left:24px;margin:0}.tsv-review li{padding:7px 0;border-bottom:1px solid var(--line)}.tsv-review li:last-child{border-bottom:0}.tsv-review .stem{font-size:13px;margin:3px 0}.tsv-review:focus-visible{outline:3px solid #db963f;outline-offset:2px}.tsv-import code{overflow-wrap:anywhere}.tsv-import textarea{white-space:pre;font-family:Consolas,"Microsoft YaHei",monospace;font-size:13px;overflow:auto}.preview-controls{margin:0 0 12px}.paperbox{background:#dce4dc;padding:14px;border-radius:12px;overflow:auto}.paper{background:white;margin:auto;padding:25px;max-width:800px;min-height:240px;color:#111}.paper h2{text-align:center;font-size:22px}.paper-sub{text-align:center;color:#555;font-size:12px;margin:6px 0 14px}.name-line{margin:14px 0;border-bottom:1px solid #777;padding-bottom:8px}.paper-question{break-inside:avoid;page-break-inside:avoid;padding:10px 0;border-bottom:1px solid #ddd}.pq-title{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}.pq-meta,.source-index{color:#555;font-size:11px;overflow-wrap:anywhere}.workarea{height:76px;background:repeating-linear-gradient(to bottom,transparent,transparent 24px,#ddd 24px,#ddd 25px);margin-top:5px;border-bottom:1px solid #ddd}.answer-block{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3ec;padding:7px 9px;margin-top:6px;font-size:14px}.source-index{margin-top:18px}.source-index h3{font-size:14px}.source-index ol{margin:6px 0;padding-left:22px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.aside{position:static}.hero .badge{display:none}.filters{grid-template-columns:1fr 1fr}.searchfield{grid-column:1/-1}.formgrid{grid-template-columns:1fr 1fr}.paperbox{padding:8px}.paper{padding:18px}}
+@media(max-width:440px){.wrap{padding:10px}.panel{padding:13px}.formgrid,.filters{grid-template-columns:1fr}.stat{padding:6px}.stat b{font-size:18px}.qcard{grid-template-columns:22px minmax(0,1fr)}.qcard button{grid-column:2;justify-self:start}.hero{padding:19px}.hero p{font-size:14px}}
+@page{size:A4;margin:14mm}
+@media print{body{background:white}.wrap{max-width:none;margin:0;padding:0}.hero,.privacy,.status,.toolbar,.grid,.editor,.tsv-import,.preview-head,.preview-controls,.export-note,.footnote{display:none!important}#previewPanel{margin:0;padding:0;border:0;box-shadow:none}.paperbox{padding:0;background:white;overflow:visible}.paper{padding:0;margin:0;max-width:none;min-height:0;font-size:12pt}.paper h2{font-size:18pt}.paper-question{border:0}.workarea{background:none;height:76px;border-bottom:1px solid #ccc}.answer-block{background:none;border-left:2px solid #aaa}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><div><p class="eyebrow">题匠 · 本地家教工作台 / v0.5</p><h1>题库与双版本出卷</h1><p>把自己核过的题按大专题、小题型归档，保留题源和原题号，选成学生版与教师版。</p></div><div class="badge">离线 · 无账号</div></header>
+<p class="privacy"><strong>本地试用：</strong>无网络、无学生身份数据。本页状态只在内存中，关闭或刷新前请主动下载 JSON 备份。内置 8 道自编样例。</p>
+<div id="status" class="status" role="status" aria-live="polite">已载入自编样例。按专题查题、选题，再预览和导出试卷。</div>
+<div class="toolbar"><button id="newQuestion" class="primary" type="button">＋ 新增题目</button><button id="backupBtn" type="button">下载题库 JSON 备份</button><button id="tsvOpen" type="button">粘贴 Excel / 表格</button><button id="xlsxOpen" type="button">从正式 Excel 模板导入 XLSX</button><button id="importBtn" type="button">导入 JSON 合并</button><button id="restoreBtn" type="button">从备份恢复（替换）</button><input id="importFile" type="file" accept=".json,application/json" hidden><span class="small">不覆盖已有题 ID；冲突整批拒绝。</span></div>
+<section id="xlsxPanel" class="panel tsv-import" hidden aria-label="正式 Excel 模板导入">
+<div class="section-head"><h2>批量导入 · 正式题匠 Excel 模板</h2><button id="xlsxCancel" type="button">取消导入</button></div>
+<p class="small">仅支持已交付的题匠模板 XLSX（正式录入 / 使用说明 / 演示10题），表头十英文列、文字类型。不可使用其他表格、公式、隐藏数据或宏，不能恢复已被Excel改写的前导零。无网络，不执行工作簿、不改源文件。</p>
+<div class="field"><label for="xlsxSheet">导入哪一页（演示需明确选择）</label><select id="xlsxSheet"><option value="formal" selected>正式录入（默认）</option><option value="demo">演示10题（仅试用）</option></select></div>
+<div class="field"><label for="xlsxFile">手选已保存模板 .xlsx</label><input id="xlsxFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
+<div class="actions" style="margin-top:10px"><button id="xlsxCheck" type="button" disabled>重新预览 / 检查</button><button id="xlsxCommit" class="primary" type="button" disabled>确认合并本批新题</button></div>
+<div id="xlsxNote" class="status" role="status" aria-live="polite">尚未选择文件。题库与选题不变。</div>
+<div id="xlsxReview" role="region" aria-label="完整XLSX批次审阅" class="tsv-review" hidden><ol id="xlsxReviewList"></ol></div>
+<p class="small">检验通过后完整列出本批全部题目字段，请人工核实来源、原题号、题干、答案与解析；确认合并前不会改变当前题库。</p>
+</section>
+<section id="tsvPanel" class="panel tsv-import" hidden aria-label="表格导入">
+<div class="section-head"><h2>批量导入 · 粘贴表格纯文本</h2><button id="tsvCancel" type="button">取消导入</button></div>
+<p>在 Excel / 表格中先把列设置为<strong>文本</strong>，填好表头与题目，复制包括表头的整个区域，在下方粘贴。不会执行公式，也无法恢复复制之前已被 Excel 改写的前导零、日期或公式。</p>
+<p class="small" style="margin-top:8px">固定 10 列：<code>id　kind　source　originalNo　topic　subtype　stem　answer　explanation　tags</code>。类别填自编、节选或改编；无标签填 <code>[]</code>；示例标签填 <code>["移项,符号，核对"]</code>。题干、答案、解析可含带引号的多行文字。其他字段必须是非空纯文本。JSON 备份仍是主备份。</p>
+<div class="actions" style="margin:10px 0"><button id="tsvSample" type="button">载入 1 道自编表格样例</button><span class="small">先预览，确认后才合并；不覆盖任何已有 ID。</span></div>
+<div class="field"><label for="tsvText">表格文本（制表符分列，粘贴会替换整个输入框）</label><textarea id="tsvText" rows="8" wrap="off" spellcheck="false" placeholder="在这里粘贴含表头的表格。"></textarea><span class="small">只能解析约定的 TSV 纯文本，不支持所有 Excel 剪贴板格式。直接粘贴保留剪贴板原始换行；手动编辑框内文字后，以浏览器当前文本（LF 换行）为准。</span></div>
+<div class="actions" style="margin-top:10px"><button id="tsvCheck" type="button">预览 / 检查</button><button id="tsvCommit" class="primary" type="button" disabled>确认合并新题</button></div>
+<div id="tsvNote" class="status" role="status" aria-live="polite">未预览。题库与选题尚未修改。</div>
+<div id="tsvReviewPanel" hidden>
+<button id="tsvReviewToggle" type="button" aria-expanded="false" aria-controls="tsvReview">查看全部</button>
+<p class="small" style="margin-top:5px">完整批次按原表格顺序展示，题干仅为前 120 字摘要。请与原表格核对完整题干、答案和理由，再确认合并。</p>
+<div id="tsvReview" class="tsv-review" role="region" aria-label="完整批次审阅" tabindex="0" hidden><ol id="tsvReviewList"></ol></div>
+</div>
+</section>
+<div class="grid">
+<section class="panel"><div class="section-head"><h2>01 · 查找题目</h2><button id="resetFilters" type="button">清除筛选</button></div>
+<div class="stats"><div class="stat"><b id="totalCount">0</b> 题库</div><div class="stat"><b id="filterCount">0</b> 筛选</div><div class="stat"><b id="selectCount">0</b> 已选</div></div>
+<div class="filters">
+<div class="field searchfield"><label for="search">搜索题干、知识点、错因和题源</label><input id="search" type="search" placeholder="例：方程、移项、自编 001"></div>
+<div class="field"><label for="topicFilter">大专题</label><select id="topicFilter"></select></div>
+<div class="field"><label for="subtypeFilter">小题型</label><select id="subtypeFilter"></select></div>
+<div class="field"><label for="kindFilter">来源类别</label><select id="kindFilter"><option value="">全部类别</option><option>自编</option><option>节选</option><option>改编</option></select></div>
+</div>
+<div class="bulk"><div class="field"><label for="targetCount">每小题型目标数</label><input id="targetCount" type="number" min="1" max="10" step="1" value="3"></div><button id="bulkChoose" type="button">按筛选补选</button><span class="small">同专题的小题型最多 10 题；不足只提示，不凑题。</span></div>
+<div id="results" class="results"></div></section>
+<aside class="panel aside"><div class="section-head"><h2>02 · 本次选题</h2><button id="clearSelection" type="button">清空选题</button></div><div id="groupCounts" class="counts"></div><div id="selection" class="selection"></div>
+<div class="field" style="margin-top:12px"><label for="paperTitle">试卷标题</label><input id="paperTitle" maxlength="120" value="中学数学练习卷"></div>
+<p class="small" style="margin:10px 0">可调整选题顺序。学生版不输出答案字段、解析与错因标签；请勿直接分享工作台或题库备份给学生。</p><button id="jumpPreview" class="primary" type="button" style="width:100%">查看双版预览 ↓</button></aside>
+</div>
+<details id="editor" class="panel full editor"><summary id="editorTitle">03 · 人工录入 / 编辑题目</summary><p class="small">必须填写题源与原题号，明确点击保存才会改变题库。编辑已有题目的题 ID 固定。</p>
+<form id="questionForm" novalidate>
+<div class="formgrid">
+<div class="field"><label for="qId">唯一题 ID*</label><input id="qId" maxlength="80" placeholder="Q-009"></div>
+<div class="field"><label for="qKind">类别*</label><select id="qKind"><option>自编</option><option>节选</option><option>改编</option></select></div>
+<div class="field"><label for="qNo">原题号*</label><input id="qNo" maxlength="120" placeholder="自编 009"></div>
+<div class="field"><label for="qSource">题源*</label><input id="qSource" maxlength="400" placeholder="个人自编题库"></div>
+<div class="field"><label for="qTopic">大专题*</label><input id="qTopic" maxlength="120" placeholder="代数"></div>
+<div class="field"><label for="qSubtype">小题型*</label><input id="qSubtype" maxlength="120" placeholder="一元一次方程"></div>
+<div class="field spanall"><label for="qStem">题干*（保留原文字、数字、条件、单位）</label><textarea id="qStem" rows="4" maxlength="6000"></textarea></div>
+<div class="field spanall"><label for="qAnswer">正确答案*</label><textarea id="qAnswer" rows="2" maxlength="2000"></textarea></div>
+<div class="field spanall"><label for="qExplanation">理由 / 解析*</label><textarea id="qExplanation" rows="3" maxlength="6000"></textarea></div>
+<div class="field spanall"><label for="qTags">错因标签（一行一个，逗号保留在本标签；不录入学生姓名）</label><textarea id="qTags" rows="3" maxlength="1000" placeholder="去括号&#10;符号错误"></textarea><span class="small">标签可包含中文、英文逗号。允许末尾一次换行，其余空白行及标签首尾空格会拒绝；没有标签则留空。</span></div>
+</div>
+<div class="actions"><button id="saveQuestion" class="primary" type="submit">确认新增题目</button><button id="cancelEdit" type="button">取消编辑</button><span id="editNote" class="small" role="status"></span></div></form></details>
+<section id="previewPanel" class="panel full">
+<div class="section-head preview-head"><h2>04 · 检查成品 / 导出</h2><span class="small">A4 版式 · 浏览器可打印或另存 PDF · 纯文字 Word</span></div>
+<div class="preview-controls"><button id="studentMode" type="button" aria-pressed="true">学生版 · 不含答案</button><button id="teacherMode" type="button" aria-pressed="false">教师版 · 逐题答案与理由</button><button id="printBtn" class="primary" type="button">打印 / 另存 PDF</button><button id="downloadPaper" type="button">下载当前纯净 HTML 试卷</button><button id="downloadDocx" type="button">下载当前版 Word（纯文字 DOCX）</button></div>
+<div class="paperbox"><article id="paper" class="paper" aria-label="试卷预览"></article></div>
+<p class="small export-note" style="margin-top:12px">下载当前学生或教师版独立 HTML（Ctrl+P 可另存 PDF）或纯文字可编辑 Word DOCX。学生版仅输出题干和题源/知识索引与作答空线，不含独立答案字段、解析、错因标签或题库脚本。DOCX 含 CR/CRLF、不可稳定保真字符/转义样式或超过容量时整次拒绝；HTML 和 JSON 仍可保留。仅支持文字数学表达，不处理图片/复杂公式。请打开检查题干是否误写答案、版式和打印页，单独分享学生版。</p>
+</section>
+<p class="small footnote" style="margin:16px 0">试用原型 v0.5 · 不提供 OCR、AI 判题或版权验证。仅处理你有权使用且人工核过的纯文本题。</p>
+</main>
+<script>
+'use strict';
+(function(){
+const VERSION=1,MAX=500,MAX_BYTES=2*1024*1024,CAP=10;
+const FIELDS=['id','kind','source','originalNo','topic','subtype','stem','answer','explanation','tags'];
+const LIM={id:80,source:400,originalNo:120,topic:120,subtype:120,stem:6000,answer:2000,explanation:6000};
+const kinds=['自编','节选','改编'], own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>own(o,k));
+const fail=m=>{throw new Error(m)}, cp=s=>Array.from(s).length;
+const safe=s=>!/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uD800-\uDFFF]/u.test(s);
+const clone=q=>Object.fromEntries(FIELDS.map(k=>[k,k==='tags'?q[k].slice():q[k]]));
+function validateQuestion(q,label='题目'){
+ if(!exact(q,FIELDS))fail(label+'字段不完整或含未知字段，应为 '+FIELDS.join('、'));
+ for(const [key,max] of Object.entries(LIM)){
+  const v=q[key];if(typeof v!=='string'||!v.trim()||cp(v)>max||!safe(v))fail(label+'的 '+key+' 须为非空纯文本，最多 '+max+' 字符。');
+  if(!['stem','answer','explanation'].includes(key)&&(v!==v.trim()||/[\r\n\t]/.test(v)))fail(label+'的 '+key+' 不可含首尾空白、换行或制表符。');
+ }
+ if(!kinds.includes(q.kind))fail(label+'类别必须为 自编、节选 或 改编。');
+ if(!Array.isArray(q.tags)||q.tags.length>12)fail(label+'标签须为字符串数组，最多 12 个。');
+ const seen=new Set();for(const t of q.tags){
+  if(typeof t!=='string'||!t.trim()||t!==t.trim()||cp(t)>40||!safe(t)||/[\r\n\t]/.test(t)||seen.has(t))fail(label+'标签不能为空、重复或超过 40 字。');seen.add(t);
+ }
+ return clone(q);
+}
+// 先校验标准 JSON 语法，再独立按字符串/数组/对象扫描；防止 JSON.parse 对重复键静默取最后值。
+function strictParse(text){
+ if(typeof text!=='string')fail('JSON 必须是文本。');
+ if(new TextEncoder().encode(text).byteLength>MAX_BYTES)fail('JSON 超过 2 MiB。');
+ const result=JSON.parse(text);let i=0;
+ function ws(){while(i<text.length&&/[\t\n\r ]/.test(text[i]))i++}
+ function str(){let start=i++;while(i<text.length){const c=text[i++];if(c==='\\'){i++;continue}if(c==='"')return JSON.parse(text.slice(start,i))}fail('JSON 字符串未结束。')}
+ function walk(depth){if(depth>32)fail('JSON 嵌套过深。');ws();const c=text[i];
+  if(c==='{'){i++;ws();const seen=new Set();if(text[i]==='}'){i++;return}
+   while(i<text.length){ws();const k=str();if(seen.has(k))fail('重复 JSON 键：'+k);seen.add(k);ws();i++;walk(depth+1);ws();if(text[i++]==='}')return}
+  }else if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(i<text.length){walk(depth+1);ws();if(text[i++]===']')return}}
+  else if(c==='"')str();else while(i<text.length&&!/[\t\n\r ,\]}]/.test(text[i]))i++;
+ }
+ walk(0);return result;
+}
+function validateBackup(text){
+ let x;try{x=strictParse(text)}catch(e){fail('无法读取严格 JSON：'+e.message)}
+ if(!exact(x,['version','questions'])||x.version!==VERSION||!Array.isArray(x.questions)||x.questions.length>MAX)fail('备份格式应为 {version:1, questions:[...]}，最多 '+MAX+' 道题。');
+ const ids=new Set();return x.questions.map((q,i)=>{const v=validateQuestion(q,'第 '+(i+1)+' 题');if(ids.has(v.id))fail('导入文件内部题 ID 重复：'+v.id);ids.add(v.id);return v});
+}
+function mergeBackup(bank,text){return mergeQuestions(bank,validateBackup(text))}
+function mergeQuestions(bank,add){
+ const ids=new Set(bank.map(q=>q.id)),dup=add.filter(q=>ids.has(q.id)).map(q=>q.id);
+ if(dup.length)fail('题 ID 已存在：'+dup.slice(0,8).join('、')+'。未导入任何题，请更换新题 ID。');
+ const result=bank.concat(add);if(result.length>MAX)fail('合并后超过 '+MAX+' 道题，未导入。');return checkedSize(result);
+}
+function checkedSize(bank){if(new TextEncoder().encode(JSON.stringify({version:VERSION,questions:bank},null,2)).byteLength>MAX_BYTES)fail('题库备份将超过 2 MiB，未修改。请缩小文本。');return bank}
+// 纯文本 TSV：不猜测 CSV / HTML / 工作簿，不执行单元格内容。仅接受确切表头。
+function parseTSV(text){
+ if(typeof text!=='string')fail('请粘贴表格纯文本。');
+ if(new TextEncoder().encode(text).byteLength>MAX_BYTES)fail('表格文本超过 2 MiB。请分批。');
+ if(text.startsWith('\uFEFF'))text=text.slice(1);
+ const rows=[];let row=[],value='',state='start';
+ const where=()=> '表格第 '+(rows.length+1)+' 条记录，第 '+(row.length+1)+' 列（含表头）：';
+ function pushCell(){row.push(value);value='';state='start';if(row.length>FIELDS.length)fail(where()+'列数超出 10 列。')}
+ function pushRow(){
+  pushCell();if(row.length!==FIELDS.length)fail('表格第 '+(rows.length+1)+' 条记录应有 10 列；实际 '+row.length+' 列。不接受空白行。');
+  rows.push(row);row=[];if(rows.length>MAX+1)fail('表格最多 '+MAX+' 道题。');
+ }
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(state==='quoted'){
+   if(c==='"'){if(text[i+1]==='"'){value+='"';i++}else state='closed'}
+   else value+=c;
+   continue;
+  }
+  if(c==='\t'){pushCell();continue}
+  if(c==='\n'||c==='\r'){
+   if(c==='\r'){if(text[i+1]!=='\n')fail(where()+'行分隔符须为 CRLF 或 LF。');i++}
+   pushRow();continue;
+  }
+  if(state==='closed')fail(where()+'结束引号后只能有制表符、换行或文本结束。');
+  if(state==='start'){
+   if(c==='"'){state='quoted';continue}
+   // Excel 可能直接输出末列原样 JSON 数组。仅此列允许内部裸 JSON 引号，后续严格校验。
+   state=row.length===FIELDS.length-1&&c==='['?'rawTags':'plain';
+  }
+  if(c==='"'&&state!=='rawTags')fail(where()+'未加引号的字段含双引号；请使用整格双引号及成对内引号。');
+  value+=c;
+ }
+ if(state==='quoted')fail(where()+'引用字段缺少结束引号。');
+ if(row.length||state!=='start')pushRow(); // 允许一个终止行分隔符，不忽略真正空行。
+ if(!rows.length||!FIELDS.every((k,i)=>rows[0][i]===k))fail('首行必须为按顺序排列的 10 列英文表头，不能缺列、增列或改名。');
+ if(rows.length===1)fail('只有表头，没有可以导入的题目。');
+ return rows.slice(1);
+}
+function validateTSV(text){
+ const ids=new Set();return parseTSV(text).map((row,i)=>{
+  const label='表格第 '+(i+2)+' 条记录（含表头）';
+  const q=Object.fromEntries(FIELDS.map((k,n)=>[k,row[n]]));
+  try{q.tags=strictParse(q.tags)}catch(e){fail(label+' tags 须为 JSON 字符串数组（无标签填 []）：'+e.message)}
+  const v=validateQuestion(q,label);
+  if(ids.has(v.id))fail(label+' 题 ID 在表格内重复：'+v.id);ids.add(v.id);return v;
+ });
+}
+function mergeTSV(bank,text){return mergeQuestions(bank,validateTSV(text))}
+// 固定自编样例；非用户输入，不提供不可信表格导出。
+const TABLE_SAMPLE=FIELDS.join('\t')+'\n'+['TABLE-001','自编','题匠表格自编演示','0007','代数','一元一次方程','解方程：2x+1=9。','x=4','两边减 1 得 2x=8，再除以 2 得 x=4。验算 2×4+1=9。','["移项,符号，核对"]'].join('\t');
+const groupKey=q=>JSON.stringify([q.topic,q.subtype]);
+function groupCounts(bank,ids){
+ const map=new Map(bank.map(q=>[q.id,q])),counts=new Map();for(const id of ids){if(!map.has(id))fail('已选题不存在。');const k=groupKey(map.get(id));counts.set(k,(counts.get(k)||0)+1)}return counts;
+}
+function chooseOne(bank,ids,id){
+ const q=bank.find(x=>x.id===id);if(!q)fail('题目不存在。');if(ids.includes(id))return ids.slice();
+ if((groupCounts(bank,ids).get(groupKey(q))||0)>=CAP)fail(q.topic+' / '+q.subtype+' 已选满 10 题，请先取消一题。');return ids.concat(id);
+}
+function bulkSelect(bank,ids,visible,target){
+ if(!Number.isInteger(target)||target<1||target>10)fail('每小题型目标数须为 1–10 的整数。');
+ const next=ids.slice(),chosen=new Set(ids),counts=groupCounts(bank,ids),groups=new Map();
+ for(const q of visible){const k=groupKey(q);if(!groups.has(k))groups.set(k,{topic:q.topic,subtype:q.subtype,available:0});groups.get(k).available++;
+  if(!chosen.has(q.id)&&(counts.get(k)||0)<target){next.push(q.id);chosen.add(q.id);counts.set(k,(counts.get(k)||0)+1)}
+ }
+ const shortages=[];for(const [k,g] of groups){const n=counts.get(k)||0;if(n<target)shortages.push({...g,selected:n,wanted:target})}
+ return {selection:next,added:next.length-ids.length,shortages};
+}
+function upsert(bank,selection,q,editing){
+ const v=validateQuestion(q),next=bank.map(clone);
+ if(editing!==null){if(v.id!==editing)fail('编辑已有题目时不能改题 ID。');const i=next.findIndex(x=>x.id===editing);if(i<0)fail('待编辑题不存在。');next[i]=v}
+ else{if(next.some(x=>x.id===v.id))fail('题 ID 已存在，不能覆盖。');if(next.length>=MAX)fail('题库已达 '+MAX+' 题。');next.push(v)}
+ if(Array.from(groupCounts(next,selection).values()).some(n=>n>CAP))fail('改变题型会使已选题超过 10 道，请先取消部分选题。');
+ return checkedSize(next);
+}
+function filterBank(bank,f){
+ const w=String(f.search||'').toLowerCase().trim();return bank.filter(q=>(!f.topic||f.topic===q.topic)&&(!f.subtype||f.subtype===q.subtype)&&(!f.kind||f.kind===q.kind)&&(!w||[q.id,q.kind,q.source,q.originalNo,q.topic,q.subtype,q.stem,...q.tags].some(v=>v.toLowerCase().includes(w))));
+}
+const sampleData=[
+ ['001','代数','一元一次方程','解方程：3(x−2)+4=2x+7。','x=9。','展开为 3x−2=2x+7，移项得 x=9。验算：两边均为 25。',['去括号','移项符号']],
+ ['002','代数','一元一次方程','解方程：5(2x+1)=3x+26。','x=3。','展开为 10x+5=3x+26，得 7x=21，故 x=3。验算：两边均为 35。',['去括号','合并同类项']],
+ ['003','代数','二元一次方程组','解方程组：\n2x+y=11；\nx−y=1。','x=4，y=3。','两式相加得 3x=12，所以 x=4。代入 x−y=1 得 y=3。验算：2×4+3=11，4−3=1。',['消元','回代']],
+ ['004','代数','因式分解','因式分解：x²−7x+12。','(x−3)(x−4)。','乘积为 12、和为 −7 的两个数是 −3 和 −4。展开可核对为 x²−7x+12。',['乘积与和','符号错误']],
+ ['005','函数','一次函数','已知 y=−2x+5。（1）当 x=−1 时，求 y；（2）当 y=0 时，求 x。','（1）y=7；（2）x=5/2。','（1）−2×(−1)+5=7。（2）−2x+5=0，得 2x=5，所以 x=5/2。',['代入负数','函数零点']],
+ ['006','几何','勾股定理','直角三角形两条直角边分别为 6 cm 和 8 cm。求斜边长及面积。','斜边 10 cm，面积 24 cm²。','斜边长的平方为 6²+8²=100，长度为 10 cm。以两直角边为底和高，面积 6×8÷2=24 cm²。',['平方与开方','面积单位']],
+ ['007','统计与概率','简单概率','袋中有大小和质地相同的 3 个蓝球、2 个红球，充分搅匀后随机摸出 1 个球。求摸到蓝球的概率。','3/5。','5 个等可能摸出的球中有 3 个蓝球，所以概率为 3÷5=3/5。',['等可能','总数']],
+ ['008','统计与概率','平均数与中位数','一组数据为 3、7、9、9、12。求平均数和中位数。','平均数 8，中位数 9。','数据之和 40，共 5 个，平均数 40÷5=8。已升序排列，奇数项的第 3 个数为 9，是中位数。',['数据求和','中位数位置']]
+];
+const samples=sampleData.map(x=>validateQuestion({id:'ORIG-'+x[0],kind:'自编',source:'题匠原创中学数学演示题库（自编）',originalNo:'自编 '+x[0],topic:x[1],subtype:x[2],stem:x[3],answer:x[4],explanation:x[5],tags:x[6]}));
+function el(doc,t,cls,txt){const e=doc.createElement(t);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function add(parent,...nodes){nodes.forEach(n=>parent.appendChild(n));return parent}
+function selectedQuestions(bank,ids){const map=new Map(bank.map(q=>[q.id,q]));return ids.map(id=>map.get(id)).filter(Boolean)}
+function sourceText(q){return q.kind+' · '+q.source+' · 原题号 '+q.originalNo+' · ID '+q.id}
+function buildPaper(doc,title,mode,qs){
+ if(!['student','teacher'].includes(mode))fail('版本错误。');
+ const a=el(doc,'article','paper');add(a,el(doc,'h2','',title+' · '+(mode==='student'?'学生版':'教师版')),el(doc,'p','paper-sub','共 '+qs.length+' 题 · 题源索引见后'));
+ if(mode==='student')add(a,el(doc,'p','name-line','姓名：________________　日期：________________'));
+ qs.forEach((q,i)=>{
+  const b=el(doc,'section','paper-question');add(b,el(doc,'p','pq-title',(i+1)+'. '+q.stem),el(doc,'p','pq-meta',sourceText(q)));
+  if(mode==='student')add(b,el(doc,'div','workarea'));else add(b,el(doc,'p','answer-block','【答案】'+q.answer+'\n【理由】'+q.explanation));add(a,b);
+ });
+ const idx=el(doc,'section','source-index'),list=el(doc,'ol','');qs.forEach(q=>add(list,el(doc,'li','',q.topic+' / '+q.subtype+'｜'+sourceText(q))));
+ add(idx,el(doc,'h3','','题号—知识与来源索引'),list);add(a,idx);return a;
+}
+const PAPER_CSS='html{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;line-height:1.65;color:#111}body{margin:0;background:#eef1ea}.paper{max-width:800px;background:white;margin:20px auto;padding:30px;box-sizing:border-box}.paper h2{text-align:center;font-size:22px;margin:0}.paper p{margin:6px 0}.paper-sub{text-align:center;color:#555;font-size:12px}.name-line{border-bottom:1px solid #777;padding:9px 0}.paper-question{break-inside:avoid;page-break-inside:avoid;padding:9px 0;border-bottom:1px solid #ddd}.pq-title,.answer-block{white-space:pre-wrap;overflow-wrap:anywhere}.pq-title{font-weight:700}.pq-meta,.source-index{font-size:11px;color:#555;overflow-wrap:anywhere}.workarea{height:76px;background:repeating-linear-gradient(to bottom,transparent,transparent 24px,#ddd 24px,#ddd 25px);border-bottom:1px solid #ddd}.answer-block{padding:6px 10px;background:#eef3ec}.source-index{margin-top:18px}.source-index h3{font-size:14px}.source-index ol{padding-left:22px}@page{size:A4;margin:14mm}@media print{body{background:white}.paper{margin:0;padding:0;max-width:none}.paper-question{border-bottom:0}.workarea{height:76px;background:none;border-bottom:1px solid #ccc}.answer-block{background:none;border-left:2px solid #aaa}}@media(max-width:600px){.paper{margin:0;padding:18px}}';
+function standaloneHTML(doc,title,mode,qs){
+ const out=doc.implementation.createHTMLDocument('');out.documentElement.lang='zh-CN';out.head.replaceChildren();
+ const charset=out.createElement('meta');charset.setAttribute('charset','utf-8');
+ const viewport=out.createElement('meta');viewport.setAttribute('name','viewport');viewport.setAttribute('content','width=device-width, initial-scale=1');
+ const csp=out.createElement('meta');csp.setAttribute('http-equiv','Content-Security-Policy');csp.setAttribute('content',"default-src 'none'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'");
+ add(out.head,charset,viewport,csp,el(out,'title','',title+' · '+(mode==='student'?'学生版':'教师版')),el(out,'style','',PAPER_CSS));
+ out.body.replaceChildren(buildPaper(out,title,mode,qs));return '<!doctype html>\n'+out.documentElement.outerHTML;
+}
+// Editable, plain-text WordprocessingML export. The package has exactly three
+// fixed internal parts; no document properties, custom XML, media, settings,
+// macros, external relations, hyperlinks, field codes, hidden answers or JS.
+const DOCX_LIMITS=Object.freeze({questions:500,titleUnits:120,zipBytes:16*1024*1024});
+const DOCX_MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const W_NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const DOCX_XML_START='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const DOCX_CRC_TABLE=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):c>>>1;return c>>>0;});
+function docxCrc32(bytes){let c=0xffffffff;for(const b of bytes)c=DOCX_CRC_TABLE[(c^b)&255]^(c>>>8);return(c^0xffffffff)>>>0;}
+function docxText(s,where){
+ const refuse=reason=>fail(where+'：'+reason+'。本次不生成 DOCX；可以继续下载独立 HTML/完整题库 JSON。');
+ if(typeof s!=='string')refuse('输出字段非文本');
+ // A literal CR/CRLF is not represented identically across Word readers.
+ // LF and TAB have explicit, stable WordprocessingML controls. Reject rather
+ // than silently normalizing CR or an ambiguous Xstring escape.
+ if(s.includes('\r'))refuse('含 CR 或 CRLF，不同文字处理引擎可能改变原始换行');
+ if(/_x[0-9a-f]{4}_/i.test(s))refuse('含保留转义样式 _xHHHH_，跨引擎读值可能不一致');
+ for(const ch of s){
+  const cp=ch.codePointAt(0);
+  if(!(cp===9||cp===10||(cp>=0x20&&cp<=0xd7ff)||(cp>=0xe000&&cp<=0xfffd)||(cp>=0x10000&&cp<=0x10ffff)))
+   refuse('含 XML 1.0 不可无损表示的字符 U+'+cp.toString(16).toUpperCase().padStart(4,'0'));
+ }
+ return s;
+}
+function docxXmlEscape(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+const DOCX_FMT=Object.freeze({
+ title:{fontSize:34,bold:true,color:'155B4D',before:0,after:100,align:'center',keepNext:true},
+ subtitle:{fontSize:20,bold:false,color:'555555',before:0,after:170,align:'center',keepNext:true},
+ name:{fontSize:22,bold:false,color:'222222',before:0,after:150},
+ stem:{fontSize:24,bold:true,color:'111111',before:170,after:70},
+ meta:{fontSize:19,bold:false,color:'555555',before:0,after:90},
+ space:{fontSize:22,bold:false,color:'555555',before:30,after:70},
+ answer:{fontSize:22,bold:false,color:'183237',before:80,after:65},
+ explanation:{fontSize:22,bold:false,color:'183237',before:0,after:120},
+ indexTitle:{fontSize:25,bold:true,color:'155B4D',before:260,after:130,keepNext:true},
+ index:{fontSize:19,bold:false,color:'555555',before:0,after:65}
+});
+function docxParagraph(text,kind){
+ const f=DOCX_FMT[kind];
+ const pp='<w:pPr>'+(f.keepNext?'<w:keepNext/>':'')+'<w:spacing w:before="'+f.before+'" w:after="'+f.after+'" w:line="300" w:lineRule="auto"/>'+(f.align?'<w:jc w:val="'+f.align+'"/>':'')+'</w:pPr>';
+ const rp='<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Noto Sans CJK SC" w:cs="Arial"/>'+(f.bold?'<w:b/><w:bCs/>':'')+'<w:color w:val="'+f.color+'"/><w:sz w:val="'+f.fontSize+'"/><w:szCs w:val="'+f.fontSize+'"/><w:lang w:val="zh-CN" w:eastAsia="zh-CN"/></w:rPr>';
+ const runs=text.split(/([\n\t])/).map(v=>v==='\n'?'<w:br/>':v==='\t'?'<w:tab/>':v?'<w:t xml:space="preserve">'+docxXmlEscape(v)+'</w:t>':'').join('');
+ return '<w:p>'+pp+'<w:r>'+rp+runs+'</w:r></w:p>';
+}
+function docxZipStore(parts){
+ const local=[],central=[];let offset=0,centralSize=0;
+ const enc=new TextEncoder();
+ for(const [name,xml] of parts){
+  const filename=enc.encode(name),bytes=enc.encode(xml),size=bytes.length;
+  if(offset+centralSize+size+filename.length*2+100+22>DOCX_LIMITS.zipBytes)
+   fail('DOCX 无压缩包超过 16 MiB 上限，本次不生成 DOCX；可继续下载 HTML/JSON。');
+  const crc=docxCrc32(bytes),lh=new Uint8Array(30),lv=new DataView(lh.buffer),ch=new Uint8Array(46),cv=new DataView(ch.buffer);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x800,true);lv.setUint16(12,33,true);lv.setUint32(14,crc,true);lv.setUint32(18,size,true);lv.setUint32(22,size,true);lv.setUint16(26,filename.length,true);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(14,33,true);cv.setUint32(16,crc,true);cv.setUint32(20,size,true);cv.setUint32(24,size,true);cv.setUint16(28,filename.length,true);cv.setUint32(42,offset,true);
+  local.push(lh,filename,bytes);central.push(ch,filename);offset+=lh.length+filename.length+size;centralSize+=ch.length+filename.length;
+ }
+ if(offset+centralSize+22>DOCX_LIMITS.zipBytes)fail('DOCX 超过16 MiB；本次不生成 DOCX，请使用 HTML/JSON。');
+ const end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,parts.length,true);ev.setUint16(10,parts.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
+ return new Blob([...local,...central,end],{type:DOCX_MIME});
+}
+function buildDocx(paperTitle,outputMode,qs){
+ if(!['student','teacher'].includes(outputMode))fail('DOCX 版本错误。');
+ if(!Array.isArray(qs)||qs.length===0)fail('没有选题，未生成 DOCX。');
+ if(qs.length>DOCX_LIMITS.questions)fail('DOCX 最多500道选题；请分卷导出。');
+ docxText(paperTitle,'试卷标题');if(paperTitle.length>DOCX_LIMITS.titleUnits)fail('试卷标题超过120个UTF-16单元；请缩短后导出DOCX。');
+ // Read and validate exactly the fields that the selected output needs. In
+ // student mode, q.answer, q.explanation and q.tags are never accessed.
+ const seen=new Set(),paragraphs=[];
+ for(const [i,q] of qs.entries()){
+  for(const k of ['id','kind','source','originalNo','topic','subtype','stem'])docxText(q[k],'选题第'+(i+1)+'题 '+k);
+  if(seen.has(q.id))fail('DOCX 发现重复选题 ID；请重新选题。');seen.add(q.id);
+  if(outputMode==='teacher'){docxText(q.answer,'选题第'+(i+1)+'题 answer');docxText(q.explanation,'选题第'+(i+1)+'题 explanation');}
+ }
+ const label=outputMode==='student'?'学生版':'教师版';
+ paragraphs.push(docxParagraph(paperTitle+' · '+label,'title'),docxParagraph('共 '+qs.length+' 题 · 纯文字可编辑 Word 试卷','subtitle'));
+ if(outputMode==='student')paragraphs.push(docxParagraph('姓名：________________　日期：________________','name'));
+ for(const [i,q] of qs.entries()){
+  paragraphs.push(docxParagraph((i+1)+'. '+q.stem,'stem'),docxParagraph(sourceText(q),'meta'));
+  if(outputMode==='student'){
+   paragraphs.push(docxParagraph('作答：__________________________________________','space'),docxParagraph('________________________________________________','space'));
+  }else{
+   paragraphs.push(docxParagraph('【答案】'+q.answer,'answer'),docxParagraph('【理由】'+q.explanation,'explanation'));
+  }
+ }
+ paragraphs.push(docxParagraph('题号—知识与来源索引','indexTitle'));
+ for(const [i,q] of qs.entries())paragraphs.push(docxParagraph((i+1)+'. '+q.topic+' / '+q.subtype+'｜'+sourceText(q),'index'));
+ const documentXml=DOCX_XML_START+'<w:document xmlns:w="'+W_NS+'"><w:body>'+paragraphs.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="794" w:right="794" w:bottom="794" w:left="794" w:header="397" w:footer="397" w:gutter="0"/></w:sectPr></w:body></w:document>';
+ return docxZipStore([
+  ['[Content_Types].xml',DOCX_XML_START+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels',DOCX_XML_START+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml',documentXml]
+ ]);
+}
+
+// XML name/attribute allowlists observed on frozen template, openpyxl and actual LibreOffice save.
+const XLSX_SHAPES={"types":{"{http://schemas.openxmlformats.org/package/2006/content-types}Types":[],"{http://schemas.openxmlformats.org/package/2006/content-types}Default":["ContentType","Extension"],"{http://schemas.openxmlformats.org/package/2006/content-types}Override":["ContentType","PartName"]},"rels":{"{http://schemas.openxmlformats.org/package/2006/relationships}Relationships":[],"{http://schemas.openxmlformats.org/package/2006/relationships}Relationship":["Id","Target","TargetMode","Type"]},"sheet":{"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}worksheet":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetPr":["filterMode"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}tabColor":["rgb"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}dimension":["ref"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetViews":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetView":["colorId","defaultGridColor","rightToLeft","showFormulas","showGridLines","showOutlineSymbols","showRowColHeaders","showZeros","tabSelected","topLeftCell","view","workbookViewId","zoomScale","zoomScaleNormal","zoomScalePageLayoutView"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}pane":["activePane","state","topLeftCell","xSplit","ySplit"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}selection":["activeCell","activeCellId","pane","sqref"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetFormatPr":["baseColWidth","customHeight","defaultColWidth","defaultRowHeight","outlineLevelCol","outlineLevelRow","zeroHeight"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}cols":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}col":["collapsed","customWidth","hidden","max","min","outlineLevel","style","width"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetData":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}row":["collapsed","customFormat","customHeight","hidden","ht","outlineLevel","r","spans"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}c":["r","s","t"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}v":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}dataValidations":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}dataValidation":["allowBlank","error","errorStyle","errorTitle","operator","prompt","promptTitle","showDropDown","showErrorMessage","showInputMessage","sqref","type"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}formula1":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}pageMargins":["bottom","footer","header","left","right","top"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}legacyDrawing":["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}pageSetUpPr":["fitToPage"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}mergeCells":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}mergeCell":["ref"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}pageSetup":["blackAndWhite","cellComments","copies","draft","fitToHeight","fitToWidth","horizontalDpi","orientation","pageOrder","paperSize","scale","verticalDpi"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}outlinePr":["summaryBelow","summaryRight"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}is":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}formula2":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}printOptions":["gridLines","gridLinesSet","headings","horizontalCentered","verticalCentered"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}headerFooter":["differentFirst","differentOddEven"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}oddHeader":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}oddFooter":[]},"workbook":{"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbook":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}fileVersion":["appName","lastEdited","lowestEdited","rupBuild"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookPr":["backupFile","date1904","defaultThemeVersion","showObjects"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}bookViews":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookView":["activeTab","autoFilterDateGrouping","firstSheet","minimized","showHorizontalScroll","showSheetTabs","showVerticalScroll","tabRatio","visibility","windowHeight","windowWidth","xWindow","yWindow"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheets":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheet":["name","sheetId","state","{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}calcPr":["calcId","fullCalcOnLoad","iterate","iterateCount","iterateDelta","refMode"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}definedNames":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookProtection":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}extLst":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}ext":["uri"],"{http://schemas.libreoffice.org/}extCalcPr":["stringRefSyntax"]},"vml":{"xml":[],"{urn:schemas-microsoft-com:office:office}shapelayout":["{urn:schemas-microsoft-com:vml}ext"],"{urn:schemas-microsoft-com:office:office}idmap":["data","{urn:schemas-microsoft-com:vml}ext"],"{urn:schemas-microsoft-com:vml}shapetype":["coordsize","id","path","{urn:schemas-microsoft-com:office:office}spt"],"{urn:schemas-microsoft-com:vml}stroke":["color","endcap","joinstyle","startarrow","startarrowlength","startarrowwidth"],"{urn:schemas-microsoft-com:vml}path":["gradientshapeok","{urn:schemas-microsoft-com:office:office}connecttype"],"{urn:schemas-microsoft-com:vml}shape":["fillcolor","id","stroked","style","type","{urn:schemas-microsoft-com:office:office}allowincell","{urn:schemas-microsoft-com:office:office}insetmode"],"{urn:schemas-microsoft-com:vml}fill":["color2","type","{urn:schemas-microsoft-com:office:office}detectmouseclick"],"{urn:schemas-microsoft-com:vml}shadow":["color","obscured","on"],"{urn:schemas-microsoft-com:vml}textbox":["style"],"div":["style"],"{urn:schemas-microsoft-com:office:excel}ClientData":["ObjectType"],"{urn:schemas-microsoft-com:office:excel}MoveWithCells":[],"{urn:schemas-microsoft-com:office:excel}SizeWithCells":[],"{urn:schemas-microsoft-com:office:excel}Anchor":[],"{urn:schemas-microsoft-com:office:excel}AutoFill":[],"{urn:schemas-microsoft-com:office:excel}Row":[],"{urn:schemas-microsoft-com:office:excel}Column":[],"{urn:schemas-microsoft-com:office:excel}TextVAlign":[],"{urn:schemas-microsoft-com:office:excel}TextHAlign":[]},"comments":{"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}comments":["{http://schemas.openxmlformats.org/markup-compatibility/2006}Ignorable"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}authors":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}author":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}commentList":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}comment":["authorId","ref","shapeId"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}text":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}r":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}rPr":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sz":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}color":["indexed"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}rFont":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}family":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t":["{http://www.w3.org/XML/1998/namespace}space"],"{http://schemas.openxmlformats.org/markup-compatibility/2006}AlternateContent":[],"{http://schemas.openxmlformats.org/markup-compatibility/2006}Choice":["Requires"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}commentPr":["autoFill","autoScale","colHidden","locked","rowHidden","textHAlign","textVAlign"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}anchor":["moveWithCells","sizeWithCells"],"{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}from":[],"{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}col":[],"{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}colOff":[],"{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}row":[],"{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}rowOff":[],"{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}to":[],"{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback":[]},"strings":{"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sst":["count","uniqueCount"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}si":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t":["{http://www.w3.org/XML/1998/namespace}space"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}r":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}rPr":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sz":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}color":["rgb"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}rFont":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}family":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}charset":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}b":["val"]},"styles":{"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}styleSheet":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}numFmts":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}numFmt":["formatCode","numFmtId"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}fonts":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}font":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sz":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}color":["indexed","rgb","theme"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}name":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}family":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}scheme":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}b":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}fills":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}fill":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}patternFill":["patternType"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}fgColor":["rgb"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}bgColor":["indexed","rgb"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}borders":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}border":["diagonalDown","diagonalUp"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}left":["style"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}right":["style"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}top":["style"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}bottom":["style"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}diagonal":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}cellStyleXfs":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}xf":["applyAlignment","applyBorder","applyFill","applyFont","applyNumberFormat","applyProtection","borderId","fillId","fontId","numFmtId","pivotButton","quotePrefix","xfId"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}cellXfs":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}alignment":["horizontal","indent","shrinkToFit","textRotation","vertical","wrapText"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}cellStyles":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}cellStyle":["builtinId","name","xfId"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}dxfs":["count"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}tableStyles":["count","defaultPivotStyle","defaultTableStyle"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}colors":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}indexedColors":[],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}rgbColor":["rgb"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}charset":["val"],"{http://schemas.openxmlformats.org/spreadsheetml/2006/main}protection":["hidden","locked"]},"theme":{"{http://schemas.openxmlformats.org/drawingml/2006/main}theme":["name"],"{http://schemas.openxmlformats.org/drawingml/2006/main}themeElements":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}clrScheme":["name"],"{http://schemas.openxmlformats.org/drawingml/2006/main}dk1":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}sysClr":["lastClr","val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}lt1":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}dk2":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}srgbClr":["val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}lt2":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}accent1":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}accent2":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}accent3":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}accent4":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}accent5":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}accent6":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}hlink":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}folHlink":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}fontScheme":["name"],"{http://schemas.openxmlformats.org/drawingml/2006/main}majorFont":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}latin":["charset","pitchFamily","typeface"],"{http://schemas.openxmlformats.org/drawingml/2006/main}ea":["typeface"],"{http://schemas.openxmlformats.org/drawingml/2006/main}cs":["typeface"],"{http://schemas.openxmlformats.org/drawingml/2006/main}font":["script","typeface"],"{http://schemas.openxmlformats.org/drawingml/2006/main}minorFont":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}fmtScheme":["name"],"{http://schemas.openxmlformats.org/drawingml/2006/main}fillStyleLst":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}solidFill":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}schemeClr":["val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}gradFill":["rotWithShape"],"{http://schemas.openxmlformats.org/drawingml/2006/main}gsLst":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}gs":["pos"],"{http://schemas.openxmlformats.org/drawingml/2006/main}tint":["val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}satMod":["val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}lin":["ang","scaled"],"{http://schemas.openxmlformats.org/drawingml/2006/main}shade":["val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}lnStyleLst":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}ln":["algn","cap","cmpd","w"],"{http://schemas.openxmlformats.org/drawingml/2006/main}prstDash":["val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}effectStyleLst":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}effectStyle":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}effectLst":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}outerShdw":["blurRad","dir","dist","rotWithShape"],"{http://schemas.openxmlformats.org/drawingml/2006/main}alpha":["val"],"{http://schemas.openxmlformats.org/drawingml/2006/main}scene3d":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}camera":["prst"],"{http://schemas.openxmlformats.org/drawingml/2006/main}rot":["lat","lon","rev"],"{http://schemas.openxmlformats.org/drawingml/2006/main}lightRig":["dir","rig"],"{http://schemas.openxmlformats.org/drawingml/2006/main}sp3d":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}bevelT":["h","w"],"{http://schemas.openxmlformats.org/drawingml/2006/main}bgFillStyleLst":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}path":["path"],"{http://schemas.openxmlformats.org/drawingml/2006/main}fillToRect":["b","l","r","t"],"{http://schemas.openxmlformats.org/drawingml/2006/main}objectDefaults":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}extraClrSchemeLst":[],"{http://schemas.openxmlformats.org/drawingml/2006/main}tileRect":["b","l","r","t"]},"docProps/core.xml":{"{http://schemas.openxmlformats.org/package/2006/metadata/core-properties}coreProperties":[],"{http://purl.org/dc/elements/1.1/}title":[],"{http://purl.org/dc/elements/1.1/}subject":[],"{http://purl.org/dc/elements/1.1/}creator":[],"{http://purl.org/dc/elements/1.1/}description":[],"{http://schemas.openxmlformats.org/package/2006/metadata/core-properties}lastModifiedBy":[],"{http://purl.org/dc/terms/}created":["{http://www.w3.org/2001/XMLSchema-instance}type"],"{http://purl.org/dc/terms/}modified":["{http://www.w3.org/2001/XMLSchema-instance}type"],"{http://purl.org/dc/elements/1.1/}language":[],"{http://schemas.openxmlformats.org/package/2006/metadata/core-properties}revision":[]},"docProps/app.xml":{"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}Properties":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}Application":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}DocSecurity":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}ScaleCrop":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}HeadingPairs":[],"{http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes}vector":["baseType","size"],"{http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes}variant":[],"{http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes}lpstr":[],"{http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes}i4":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}TitlesOfParts":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}Company":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}LinksUpToDate":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}SharedDoc":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}HyperlinksChanged":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}AppVersion":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}Template":[],"{http://schemas.openxmlformats.org/officeDocument/2006/extended-properties}TotalTime":[]},"docProps/custom.xml":{"{http://schemas.openxmlformats.org/officeDocument/2006/custom-properties}Properties":[]}};
+const XLSX_STATIC={"使用说明":[["题匠 v0.3.1 ｜ 离线题库录入模板","","",""],["先在这里看 6 步。正式录入页是空白模板，演示页只含十题自编测试。","","",""],["1｜只填正式页","在「正式录入」从第2行开始，一题一行，A:J十列全部填写；不要插改首行英文表头，也不要留下中间空白行。","",""],["2｜保留文本","500个录入行已预设文本。原题号如 0001、负数、数学表达式应保持原字面；不把空白填0。优先从文本/原件人工录入。","",""],["3｜类别与标签","kind 可用下拉：自编、节选、改编。tags 无标签时每个已填题都要填 []；有标签例：[\"移项\",\"系数化一\"]（英文双引号）。其余必填。","",""],["4｜选定精确范围","若填写10题（第2–11行），在名称框输入 A1:J11，然后复制。包含首行表头，只复制这一连续矩形。别复制整列、整页或A1:J501（除非500题全填）。","",""],["5｜题匠中核查","打开题匠 v0.3.1 index.html → 粘贴 Excel / 表格 → 预览 / 检查 → 查看全部N道题。核对ID、来源、原题号和原文，确认合并后仍要核查学生/教师版。","",""],["6｜成功后备份","导入成功立即下载题匠JSON备份；题匠总库最多500题（默认8题时新增最多492）、完整备份/输入2MiB。继续使用需按容量分批。","",""],["安全提醒","模板没有计算公式或外部连接。来自其他表格的粘贴可能覆盖文本格式，公式可能已在来源软件求值；不要复制陌生公式或外链，不把看似 =、+、-、@ 的原文字面当公式执行。先在文本格式中确认原字面再复制给题匠。","",""],["试用与失败处理","「演示10题（仅试用）」的A1:J11可单独复制到空余题库试用；重复ID会被拒绝。也可用记事本打开随包演示10题-回读.tsv复制。Excel/WPS剪贴板实机未验，若粘贴失败不要改表头或猜格式；核查文本，改用手工录入/合法JSON。示例不是正式录入数据。","",""],["十列字段字典｜原文和来源必须有权使用，不含学生身份信息","","",""],["id｜唯一题 ID","例如 MY-0001；不要重复。最多80字符。","",""],["kind｜类别","只能选自编、节选或改编。","",""],["source｜真实题源","如自有笔记；仅录入有权使用的内容。最多400字符。","",""],["originalNo｜原题号","例如0001；保留前导零。最多120字符。","",""],["topic｜大专题","例如一元一次方程。最多120字符。","",""],["subtype｜小题型","例如直接解方程。最多120字符。","",""],["stem｜题干","保留原文；可含换行。最多6000字符。不得提前写入答案。","",""],["answer｜正确答案","人工核对后填。最多2000字符，可含换行。","",""],["explanation｜逐题理由","人工核对后填。最多6000字符，可含换行。","",""],["tags｜标签","无标签填 []；有标签填 [\"移项\",\"系数化一\"]。最多12个不重复标签，每个最多40字符。","",""],["任何已有Excel自动转换（编号去零、日期或公式结果）都无法由题匠恢复。模板只能减少摩擦，不是实机兼容保证。","","",""]],"演示10题（仅试用）":[["id","kind","source","originalNo","topic","subtype","stem","answer","explanation","tags"],["DEMO-PUBLIC-01","自编","题匠自编演示（非真实考试）","0001","一元一次方程","直接解方程","解一元一次方程：3x+7=22。","x=5","移项得3x=15，所以x=5。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-02","自编","题匠自编演示（非真实考试）","0002","一元一次方程","直接解方程","解一元一次方程：5x−9=21。","x=6","移项得5x=30，所以x=6。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-03","自编","题匠自编演示（非真实考试）","0003","一元一次方程","直接解方程","解一元一次方程：4(x−2)=28。","x=9","两边除以4得x−2=7，所以x=9。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-04","自编","题匠自编演示（非真实考试）","0004","一元一次方程","直接解方程","解一元一次方程：7−2x=15。","x=−4","移项得−2x=8，所以x=−4。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-05","自编","题匠自编演示（非真实考试）","0005","一元一次方程","直接解方程","解一元一次方程：2(x+3)=3x−5。","x=11","展开得2x+6=3x−5，移项得x=11。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-06","自编","题匠自编演示（非真实考试）","0006","一元一次方程","直接解方程","解一元一次方程：0.5x+2=5.5。","x=7","移项得0.5x=3.5，所以x=7。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-07","自编","题匠自编演示（非真实考试）","0007","一元一次方程","直接解方程","解一元一次方程：(x−3)/4=4。","x=19","两边乘4得x−3=16，所以x=19。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-08","自编","题匠自编演示（非真实考试）","0008","一元一次方程","直接解方程","解一元一次方程：9x−4=5x+12。","x=4","移项合并得4x=16，所以x=4。","[\"移项\",\"系数化一\"]"],["DEMO-PUBLIC-09","自编","题匠自编演示（非真实考试）","0009","平面几何","矩形计算","矩形的长为8 cm，宽为5 cm。求这个矩形的面积与周长。","面积40 cm²；周长26 cm。","面积=长×宽=8×5=40 cm²；周长=2×(长+宽)=2×13=26 cm。","[\"矩形\",\"面积,周长\"]"],["DEMO-PUBLIC-10","自编","题匠自编演示（非真实考试）","0010","平面几何","勾股定理求斜边","直角三角形的两条直角边长分别为6 cm、8 cm。求斜边长度。","10 cm。","由勾股定理，斜边平方=6²+8²=100。斜边为正，因此斜边长10 cm。","[\"勾股定理\",\"直角三角形\"]"]]};
+const XLSX_NOTE_MERGES=["A11:D11","A1:D1","A22:D22","A2:D2","B10:D10","B12:D12","B13:D13","B14:D14","B15:D15","B16:D16","B17:D17","B18:D18","B19:D19","B20:D20","B21:D21","B3:D3","B4:D4","B5:D5","B6:D6","B7:D7","B8:D8","B9:D9"];
+// Explicitly allow a passive italic run flag in simple text runs only.
+XLSX_SHAPES.strings['{http://schemas.openxmlformats.org/spreadsheetml/2006/main}i']=['val'];
+const XLSX_LIMITS=Object.freeze({compressed:4*1024*1024,total:16*1024*1024,part:8*1024*1024,entries:64,ratio:250,nodes:120000,depth:48,strings:12000});
+const XLSX_NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const XLSX_REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const XLSX_PKG='http://schemas.openxmlformats.org/package/2006/relationships';
+const XLSX_CT='http://schemas.openxmlformats.org/package/2006/content-types';
+const XLSX_XML='http://www.w3.org/XML/1998/namespace';
+const XLSX_VML='urn:schemas-microsoft-com:vml',XLSX_X='urn:schemas-microsoft-com:office:excel';
+function xlsxFail(msg){fail('XLSX 模板：'+msg)}
+function xf(ok,msg){if(!ok)xlsxFail(msg)}
+function xlsxCurrent(isCurrent){if(!isCurrent())xlsxFail('读取已取消或过期。')}
+function xlsxKind(n){
+ if(n==='[Content_Types].xml')return 'types';
+ if(n==='_rels/.rels'||n==='xl/_rels/workbook.xml.rels'||/^xl\/worksheets\/_rels\/sheet[123]\.xml\.rels$/.test(n))return 'rels';
+ if(n==='xl/workbook.xml')return 'workbook';
+ if(/^xl\/worksheets\/sheet[123]\.xml$/.test(n))return 'sheet';
+ if(n==='xl/sharedStrings.xml')return 'strings';
+ if(n==='xl/styles.xml')return 'styles';
+ if(n==='xl/theme/theme1.xml')return 'theme';
+ if(/^xl\/comments(?:\/comment)?[123]\.xml$/.test(n))return 'comments';
+ if(/^xl\/drawings\/(?:vmlDrawing|commentsDrawing)[123]\.vml$/.test(n))return 'vml';
+ if(['docProps/app.xml','docProps/core.xml','docProps/custom.xml'].includes(n))return n;
+ return null;
+}
+function xlsxZipEntries(buffer){
+ xf(buffer instanceof ArrayBuffer,'文件字节类型不正确。');
+ const bytes=new Uint8Array(buffer),size=bytes.length,d=new DataView(buffer);
+ function need(p,n,where){xf(Number.isSafeInteger(p)&&Number.isSafeInteger(n)&&p>=0&&n>=0&&p+n<=size,where+' ZIP 边界错误。')}
+ function u16(p){need(p,2,'整数');return d.getUint16(p,true)}
+ function u32(p){need(p,4,'整数');return d.getUint32(p,true)}
+ const nameAt=(p,n)=>{need(p,n,'成员名称');const s=String.fromCharCode(...bytes.subarray(p,p+n));xf(n>0&&n<=128&&/^[A-Za-z0-9_.\[\]/-]+$/.test(s)&&s.split('/').every(t=>t&&t!=='.'&&t!=='..')&&xlsxKind(s),'不支持或危险的 ZIP 成员名称 '+s.slice(0,128)+'。');return s;};
+ xf(size>=22&&size<=XLSX_LIMITS.compressed,'文件为空或超过 4 MiB。');
+ const end=size-22;
+ xf(u32(end)===0x06054b50&&u16(end+20)===0,'缺少单盘 ZIP32 结尾或含 ZIP 注释/尾部数据。');
+ const count=u16(end+10),cs=u32(end+12),co=u32(end+16);
+ xf(u16(end+4)===0&&u16(end+6)===0&&u16(end+8)===count&&count>=1&&count<=XLSX_LIMITS.entries&&co+cs===end,'ZIP 分卷、ZIP64、数量或中央目录范围不支持。');
+ let p=co,totalU=0,totalC=0;const entries=[],names=new Set();
+ for(let i=0;i<count;i++){
+  need(p,46,'中央目录');
+  xf(p+46<=end&&u32(p)===0x02014b50,'中央目录成员损坏。');
+  const made=u16(p+4),ver=u16(p+6),flags=u16(p+8),method=u16(p+10),time=u16(p+12),date=u16(p+14),crc=u32(p+16),compressed=u32(p+20),uncompressed=u32(p+24),nl=u16(p+28),extra=u16(p+30),comment=u16(p+32),disk=u16(p+34),attrs=u32(p+38),offset=u32(p+42);
+  xf(ver<=20&&(flags&~0x0808)===0&&(method===0||method===8)&&extra===0&&comment===0&&disk===0,'ZIP 加密、额外字段、注释、压缩类型或标志不支持。');
+  xf(p+46+nl<=end&&nl<=128,'中央目录名称长度异常。');
+  const name=nameAt(p+46,nl),lower=name.toLowerCase();
+  xf(!names.has(lower),'ZIP 成员重名或大小写冲突 '+name+'。');names.add(lower);
+  xf((attrs&0x10)===0&&((made>>>8)!==3||[0,0x8000].includes((attrs>>>16)&0xf000)),'ZIP 非普通文件成员 '+name+'。');
+  xf(uncompressed>0&&uncompressed<=XLSX_LIMITS.part&&compressed>0&&uncompressed<=compressed*XLSX_LIMITS.ratio&&(method!==0||compressed===uncompressed),'ZIP 成员 '+name+' 长度、展开大小或压缩比超限。');
+  totalU+=uncompressed;totalC+=compressed;
+  xf(totalU<=XLSX_LIMITS.total,'ZIP 总展开大小超过 16 MiB。');
+  need(offset,30,'局部头 '+name);xf(offset+30<=co&&u32(offset)===0x04034b50,'ZIP 局部头损坏 '+name+'。');
+  const lf=u16(offset+6),lm=u16(offset+8),lc=u32(offset+14),ls=u32(offset+18),lu=u32(offset+22),ln=u16(offset+26),le=u16(offset+28);
+  xf(u16(offset+4)===ver&&lf===flags&&lm===method&&u16(offset+10)===time&&u16(offset+12)===date&&ln===nl&&le===0&&nameAt(offset+30,ln)===name,'ZIP 局部/中央目录元数据矛盾 '+name+'。');
+  const data=offset+30+ln,stop=data+compressed;
+  xf(stop<=co,'ZIP 成员数据超出目录 '+name+'。');
+  let rangeEnd=stop;
+  if(flags&8){
+   xf(lc===0&&ls===0&&lu===0&&stop+16<=co&&u32(stop)===0x08074b50&&u32(stop+4)===crc&&u32(stop+8)===compressed&&u32(stop+12)===uncompressed,'ZIP 带签名数据描述符不一致 '+name+'。');
+   rangeEnd+=16;
+  }else xf(lc===crc&&ls===compressed&&lu===uncompressed,'ZIP 局部 CRC/长度不一致 '+name+'。');
+  entries.push({name,kind:xlsxKind(name),method,crc,compressed,uncompressed,offset,data,rangeEnd});
+  p+=46+nl;
+ }
+ xf(p===end&&totalU<=totalC*XLSX_LIMITS.ratio,'ZIP 中央目录额外内容或总压缩比超限。');
+ const ordered=entries.slice().sort((a,b)=>a.offset-b.offset);
+ let last=0;for(const entry of ordered){xf(entry.offset===last,'ZIP 局部成员重叠、间隙或前缀数据 '+entry.name+'。');last=entry.rangeEnd}
+ xf(last===co,'ZIP 成员与中央目录之间有额外数据。');
+ return {bytes,entries};
+}
+async function xlsxInflate(z,entry,isCurrent){
+ xlsxCurrent(isCurrent);
+ const src=z.bytes.subarray(entry.data,entry.data+entry.compressed);
+ let data;
+ if(entry.method===0)data=src;
+ else{
+  xf(typeof DecompressionStream==='function','当前浏览器不支持 deflate-raw 解压能力；请使用 TSV 或更新浏览器。');
+  let reader;
+  try{
+   const stream=new Blob([src]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   reader=stream.getReader();data=new Uint8Array(entry.uncompressed);
+   let offset=0;
+   while(true){
+    const result=await reader.read();xlsxCurrent(isCurrent);
+    if(result.done)break;
+    const chunk=result.value;
+    xf(chunk instanceof Uint8Array&&offset+chunk.byteLength<=data.length,'成员实际展开长度超限 '+entry.name+'。');
+    data.set(chunk,offset);offset+=chunk.byteLength;
+   }
+   xf(offset===data.length,'成员实际展开长度不符 '+entry.name+'。');
+  }catch(e){if(reader)try{await reader.cancel()}catch(_){};xlsxFail('成员 '+entry.name+' deflate-raw 读取失败：'+e.message)}
+  finally{if(reader)try{reader.releaseLock()}catch(_){}}
+ }
+ xlsxCurrent(isCurrent);
+ xf(data.byteLength===entry.uncompressed&&docxCrc32(data)===entry.crc,'成员实际 CRC32/长度核验失败 '+entry.name+'。');
+ return data;
+}
+function xmlScalar(cp){return cp===9||cp===10||cp===13||(cp>=0x20&&cp<=0xd7ff)||(cp>=0xe000&&cp<=0xfffd)||(cp>=0x10000&&cp<=0x10ffff)}
+function xmlWhite(s){return /^[\t\n\r ]*$/.test(s)}
+function xmlExpanded(ns,name){return ns?'{'+ns+'}'+name:name}
+function xlsxParseXml(data,part,budget){
+ let s;try{s=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(data)}catch(e){xlsxFail(part+' XML 不是严格 UTF-8。')}
+ if(s.startsWith('\ufeff'))s=s.slice(1);
+ const bad=m=>xlsxFail(part+' XML：'+m);
+ if(s.startsWith('\ufeff'))bad('多重 BOM。');
+ for(const ch of s)if(!xmlScalar(ch.codePointAt(0)))bad('非法 Unicode/XML 字符。');
+ let p=0,root=null;const stack=[];
+ if(s.startsWith('<?xml')){
+  const m=/^<\?xml[\t ]+version=(?:"1\.0"|'1\.0')(?:[\t ]+encoding=(?:"UTF-8"|'UTF-8'))?(?:[\t ]+standalone=(?:"(?:yes|no)"|'(?:yes|no)'))?[\t ]*\?>/.exec(s);
+  if(!m)bad('仅支持明确UTF-8 XML 1.0声明。');p=m[0].length;
+ }
+ const nameRe=/[A-Za-z_][A-Za-z0-9_.-]*(?::[A-Za-z_][A-Za-z0-9_.-]*)?/y;
+ function name(){nameRe.lastIndex=p;const m=nameRe.exec(s);if(!m)bad('元素/属性名错误。');p=nameRe.lastIndex;return m[0]}
+ function ws(){const old=p;while(p<s.length&&/[\t\n\r ]/.test(s[p]))p++;return p-old}
+ function decode(raw){
+  let out='',q=0;
+  while(q<raw.length){
+   const amp=raw.indexOf('&',q);if(amp<0){out+=raw.slice(q);break}
+   out+=raw.slice(q,amp);const stop=raw.indexOf(';',amp+1);if(stop<0||stop-amp>13)bad('未知/未闭合实体。');
+   const e=raw.slice(amp+1,stop);const base={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
+   if(own(base,e))out+=base[e];
+   else if(/^#[0-9]{1,8}$/.test(e)||/^#x[0-9a-fA-F]{1,6}$/.test(e)){
+    const cp=e.startsWith('#x')?parseInt(e.slice(2),16):Number(e.slice(1));
+    if(!Number.isInteger(cp)||!xmlScalar(cp))bad('非法数字字符引用。');out+=String.fromCodePoint(cp);
+   }else bad('不支持实体 '+e+'。');
+   q=stop+1;
+  }return out;
+ }
+ function expanded(raw,ns,attr){
+  const bits=raw.split(':');if(bits.length===1)return xmlExpanded(attr?'':ns.get('')||'',raw);
+  const uri=ns.get(bits[0]);if(!uri||bits[0]==='xmlns')bad('未绑定命名空间 '+raw+'。');return xmlExpanded(uri,bits[1]);
+ }
+ while(p<s.length){
+  if(s[p]!=='<'){
+   const next=s.indexOf('<',p),end=next<0?s.length:next,raw=s.slice(p,end);p=end;
+   if(raw.includes(']]>'))bad('非法文本结束序列。');
+   const t=decode(raw);
+   if(stack.length)stack.at(-1).text+=t;else if(!xmlWhite(t))bad('根元素外有文本。');
+   continue;
+  }
+  if(s.startsWith('<!',p)||s.startsWith('<?',p))bad('禁止DTD、ENTITY、CDATA、注释或额外处理指令。');
+  if(s.startsWith('</',p)){
+   p+=2;const raw=name();ws();if(s[p++]!=='>'||!stack.length||stack.at(-1).raw!==raw)bad('结束标签不匹配。');
+   stack.pop();continue;
+  }
+  p++;const raw=name(),rawAttrs=new Map();let self=false;
+  while(true){
+   const spaces=ws();
+   if(s.startsWith('/>',p)){self=true;p+=2;break}
+   if(s[p]==='>'){p++;break}
+   if(!spaces||p>=s.length)bad('属性分隔或元素终止错误。');
+   const k=name();if(rawAttrs.has(k))bad('重复属性 '+k+'。');ws();if(s[p++]!=='=')bad('属性缺等号。');ws();
+   const quote=s[p++];if(quote!=='"'&&quote!=="'")bad('属性必须引用。');
+   const stop=s.indexOf(quote,p);if(stop<0)bad('属性未闭合。');
+   const value=s.slice(p,stop);p=stop+1;
+   if(/[<\r\n\t]/.test(value))bad('属性含不支持的原始字符。');
+   rawAttrs.set(k,decode(value));
+  }
+  const parent=stack.at(-1),ns=new Map(parent?parent.ns:new Map([['xml',XLSX_XML],['','']]));
+  for(const [k,v] of rawAttrs){
+   if(k==='xmlns'||k.startsWith('xmlns:')){
+    const prefix=k==='xmlns'?'':k.slice(6);
+    if((prefix&&!v)||prefix==='xmlns'||v==='http://www.w3.org/2000/xmlns/'||(prefix==='xml')!==(v===XLSX_XML)||/[\x00-\x20]/.test(v))bad('非法命名空间声明。');
+    ns.set(prefix,v);
+   }
+  }
+  const tag=expanded(raw,ns,false),attrs=new Map();
+  for(const [k,v] of rawAttrs)if(k!=='xmlns'&&!k.startsWith('xmlns:')){
+   const key=expanded(k,ns,true);if(attrs.has(key))bad('重复展开属性 '+key+'。');attrs.set(key,v);
+  }
+  const local=raw.includes(':')?raw.split(':')[1]:raw,node={tag,local,attrs,children:[],text:'',raw,ns};
+  if(++budget.nodes>XLSX_LIMITS.nodes||stack.length+1>XLSX_LIMITS.depth)bad('元素数量或深度超限。');
+  if(parent)parent.children.push(node);else{if(root)bad('多个根元素。');root=node}
+  if(!self)stack.push(node);
+ }
+ if(!root||stack.length)bad('XML 根元素缺失或未闭合。');
+ return root;
+}
+function xa(n,name,ns=''){return n.attrs.get(xmlExpanded(ns,name))}
+function xt(n,name,ns=XLSX_NS){return n.tag===xmlExpanded(ns,name)}
+function xchildren(n,name,ns=XLSX_NS){return n.children.filter(c=>xt(c,name,ns))}
+function xone(n,name,required=true,ns=XLSX_NS){const a=xchildren(n,name,ns);xf(a.length===(required?1:a.length>0?1:0),'元素 '+name+' 缺失或重复。');return a[0]||null}
+function xleaf(n,where){xf(n.children.length===0,where+' 含非文本子元素。');return n.text}
+function xcontainer(n,where){xf(xmlWhite(n.text),where+' 含额外混合内容。')}
+function xwalk(root,fn){const stack=[[root,null]];while(stack.length){const [n,parent]=stack.pop();fn(n,parent);for(let i=n.children.length-1;i>=0;i--)stack.push([n.children[i],n])}}
+function xint(s,where,max=10000000){xf(typeof s==='string'&&/^(0|[1-9][0-9]*)$/.test(s)&&s.length<=10&&Number(s)<=max,where+' 不是支持的非负整数。');return Number(s)}
+function xbool(s,where){if(s===undefined||s==='0'||s==='false')return false;if(s==='1'||s==='true')return true;xlsxFail(where+' 布尔值不明确。')}
+function xshape(doc,entry){
+ const shape=XLSX_SHAPES[entry.kind];xf(shape,entry.name+' 部件类别不支持。');
+ xwalk(doc,n=>{
+  if(n.local==='f'||/^(?:hyperlink|hyperlinks|hlinkClick|hlinkHover|externalLink|externalReferences|connections?|queryTable|oleObjects?|activeX|script|drawing|definedName)$/i.test(n.local))xlsxFail(entry.name+' 含禁止的公式、动态对象、外链或名称定义 '+n.local+'。');
+  if(n.local==='AlternateContent')xf(entry.kind==='comments'&&n.tag==='{http://schemas.openxmlformats.org/markup-compatibility/2006}AlternateContent',entry.name+' 禁止替代内容。');
+  const richAllowed=entry.kind==='sheet'&&n.tag.startsWith('{'+XLSX_NS+'}')&&['r','rPr','t','b','i','charset','color','family','rFont','sz'].includes(n.local)?XLSX_SHAPES.strings[n.tag]:null;
+  xf(own(shape,n.tag)||richAllowed,entry.name+' 含未支持的模板元素 '+n.tag+'。');
+  const allowed=Array.from(new Set([...(shape[n.tag]||[]),...(richAllowed||[])]));
+  for(const [key,value] of n.attrs){
+   xf(allowed.includes(key),entry.name+' 含未支持的属性 '+key+'。');
+   const local=key.includes('}')?key.slice(key.lastIndexOf('}')+1):key;
+   xf(!/^(?:href|src|link|embed|on[a-z]+)$/i.test(local),entry.name+' 含动态或外部引用属性 '+local+'。');
+   if(entry.kind==='vml'&&local==='style')xf(!/(?:url\s*\(|expression\s*\(|javascript\s*:|@import|behavior\s*:)/i.test(value),entry.name+' VML样式含动态内容。');
+  }
+ });
+}
+const XCTYPES=Object.freeze({
+ rels:'application/vnd.openxmlformats-package.relationships+xml',
+ workbook:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml',
+ sheet:'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml',
+ strings:'application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml',
+ styles:'application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml',
+ theme:'application/vnd.openxmlformats-officedocument.theme+xml',
+ comments:'application/vnd.openxmlformats-officedocument.spreadsheetml.comments+xml',
+ vml:'application/vnd.openxmlformats-officedocument.vmlDrawing',
+ 'docProps/core.xml':'application/vnd.openxmlformats-package.core-properties+xml',
+ 'docProps/app.xml':'application/vnd.openxmlformats-officedocument.extended-properties+xml',
+ 'docProps/custom.xml':'application/vnd.openxmlformats-officedocument.custom-properties+xml'
+});
+function xlsxTypeCheck(docs){
+ const root=docs.get('[Content_Types].xml');xf(root&&xt(root,'Types',XLSX_CT),'缺少内容类型表。');xcontainer(root,'内容类型');
+ const defaults=new Map(),overrides=new Map();
+ for(const n of root.children){
+  xf(!n.children.length&&xmlWhite(n.text),'内容类型元素不是静态项。');
+  if(xt(n,'Default',XLSX_CT)){
+   const ext=xa(n,'Extension'),type=xa(n,'ContentType'),expected={rels:XCTYPES.rels,xml:'application/xml',vml:XCTYPES.vml,fntdata:'application/x-fontdata',jpeg:'image/jpeg',png:'image/png'};
+   xf(own(expected,ext)&&type===expected[ext]&&!defaults.has(ext),'不支持/重复的内容类型默认项。');defaults.set(ext,type);
+  }else if(xt(n,'Override',XLSX_CT)){
+   const part=xa(n,'PartName'),type=xa(n,'ContentType');xf(typeof part==='string'&&part.startsWith('/')&&docs.has(part.slice(1))&&!overrides.has(part.slice(1)),'非法/重复的内容类型成员。');
+   const name=part.slice(1),kind=xlsxKind(name);xf(kind!=='types'&&kind!=='rels'&&XCTYPES[kind]===type,'内容类型与模板部件不符 '+name+'。');overrides.set(name,type);
+  }else xlsxFail('内容类型表含未知元素。');
+ }
+ for(const name of docs.keys()){
+  if(name==='[Content_Types].xml')continue;
+  const kind=xlsxKind(name),ext=name.split('.').at(-1);
+  xf((overrides.get(name)||defaults.get(ext))===XCTYPES[kind],'部件缺少精确支持的内容类型 '+name+'。');
+ }
+}
+const XRELTYPE=Object.freeze({
+ workbook:XLSX_REL+'/officeDocument',
+ sheet:XLSX_REL+'/worksheet',
+ styles:XLSX_REL+'/styles',
+ theme:XLSX_REL+'/theme',
+ strings:XLSX_REL+'/sharedStrings',
+ comments:XLSX_REL+'/comments',
+ vml:XLSX_REL+'/vmlDrawing',
+ 'docProps/core.xml':XLSX_PKG+'/metadata/core-properties',
+ 'docProps/app.xml':XLSX_REL+'/extended-properties',
+ 'docProps/custom.xml':XLSX_REL+'/custom-properties'
+});
+function xresolve(owner,target){
+ xf(typeof target==='string'&&target.length<=128&&/^[A-Za-z0-9_./-]+$/.test(target),'关系目标不是安全的内部部件。');
+ const parts=target.startsWith('/')?[]:owner.split('/').slice(0,-1);
+ for(const segment of (target.startsWith('/')?target.slice(1):target).split('/')){
+  xf(segment!==''&&segment!=='.','关系目标含空/点路径。');
+  if(segment==='..'){xf(parts.length>0,'关系目标跨越包根。');parts.pop()}
+  else parts.push(segment);
+ }
+ return parts.join('/');
+}
+function xlsxRelationships(docs){
+ const graph=new Map(),targetUse=new Set();
+ for(const [name,root] of docs){
+  if(xlsxKind(name)!=='rels')continue;
+  const owner=name==='_rels/.rels'?'':name.replace('/_rels/','/').slice(0,-5);
+  xf(owner===''||docs.has(owner),'关系表缺失对应部件 '+name+'。');
+  xf(xt(root,'Relationships',XLSX_PKG),'关系表根元素错误。');xcontainer(root,name);
+  const allowed=owner===''?['workbook','docProps/core.xml','docProps/app.xml','docProps/custom.xml']:owner==='xl/workbook.xml'?['sheet','styles','theme','strings']:['comments','vml'];
+  const map=new Map(),kindCount=new Map();
+  for(const n of root.children){
+   xf(xt(n,'Relationship',XLSX_PKG)&&!n.children.length&&xmlWhite(n.text),'关系项结构不明确。');
+   const id=xa(n,'Id'),type=xa(n,'Type'),mode=xa(n,'TargetMode');
+   xf(typeof id==='string'&&/^[A-Za-z_][A-Za-z0-9_.-]{0,63}$/.test(id)&&!map.has(id),'关系 ID 缺失/重复。');
+   xf(mode===undefined||mode==='Internal','禁止外部关系（TargetMode）。');
+   const target=xresolve(owner,xa(n,'Target')),kind=xlsxKind(target);
+   xf(docs.has(target)&&allowed.includes(kind)&&XRELTYPE[kind]===type&&!targetUse.has(target),'禁止未知、重复或非模板关系 '+target+'。');
+   const count=(kindCount.get(kind)||0)+1;kindCount.set(kind,count);
+   xf(count<=(kind==='sheet'?3:1),'同类关系重复 '+kind+'。');
+   map.set(id,{target,kind});targetUse.add(target);
+  }
+  graph.set(owner,map);
+ }
+ const root=graph.get(''),workbook=graph.get('xl/workbook.xml');
+ xf(root&&Array.from(root.values()).filter(r=>r.kind==='workbook').length===1&&workbook,'缺少工作簿关系。');
+ for(const name of docs.keys())if(!['types','rels'].includes(xlsxKind(name)))xf(targetUse.has(name),'含未引用的模板部件 '+name+'。');
+ const wr=Array.from(workbook.values());xf(wr.filter(r=>r.kind==='sheet').length===3&&wr.filter(r=>r.kind==='styles').length===1&&wr.filter(r=>r.kind==='theme').length===1,'模板必须含三个工作表、样式与主题。');
+ return graph;
+}
+function xlsxWorkbook(docs,graph){
+ const w=docs.get('xl/workbook.xml');xf(w&&xt(w,'workbook'),'工作簿根元素错误。');xcontainer(w,'工作簿');
+ const allowed=new Set(['fileVersion','workbookPr','workbookProtection','bookViews','sheets','definedNames','calcPr','extLst']);
+ const seen=new Set();for(const n of w.children){xf(n.tag===xmlExpanded(XLSX_NS,n.local)&&allowed.has(n.local)&&!seen.has(n.local),'工作簿含未知或重复结构。');seen.add(n.local);}
+ const definitions=xone(w,'definedNames',false);if(definitions)xf(definitions.children.length===0&&xmlWhite(definitions.text),'禁止名称定义。');
+ const calc=xone(w,'extLst',false);
+ if(calc){
+  xcontainer(calc,'LO静态扩展');xf(calc.children.length===1,'不支持工作簿扩展。');
+  const ext=calc.children[0];xf(xt(ext,'ext')&&xa(ext,'uri')==='{7626C862-2A13-11E5-B345-FEFF819CDC9F}'&&ext.children.length===1&&xmlWhite(ext.text),'仅支持已核验的LO静态文字引用设置。');
+  const q=ext.children[0];xf(xt(q,'extCalcPr','http://schemas.libreoffice.org/')&&xa(q,'stringRefSyntax')==='ExcelA1'&&q.children.length===0&&xmlWhite(q.text)&&q.attrs.size===1,'未知LO扩展。');
+ }
+ xwalk(w,(node,parent)=>{
+  if(!parent)return;
+  if(allowed.has(node.local)&&node.tag===xmlExpanded(XLSX_NS,node.local))xf(parent===w,'工作簿结构嵌套歧义。');
+  if(xt(node,'sheet'))xf(xt(parent,'sheets'),'工作表列表嵌套歧义。');
+ });
+ const views=xone(w,'bookViews',false);if(views)for(const view of views.children)xf(xa(view,'visibility')===undefined||xa(view,'visibility')==='visible','工作簿视图隐藏。');
+ const sheets=xone(w,'sheets');xcontainer(sheets,'工作表清单');xf(sheets.children.length===3,'只支持正式模板的三个工作表。');
+ const names=new Set(['正式录入','使用说明','演示10题（仅试用）']),map=new Map(),ids=new Set(),targets=new Set(),rel=graph.get('xl/workbook.xml');
+ for(const n of sheets.children){
+  xf(xt(n,'sheet')&&n.children.length===0&&xmlWhite(n.text),'工作表列表结构不明确。');
+  const name=xa(n,'name'),id=xa(n,'r:id')??xa(n,'id',XLSX_REL),sheetId=xa(n,'sheetId'),state=xa(n,'state');
+  xf(names.has(name)&&!map.has(name)&&(state===undefined||state==='visible')&&xint(sheetId,'sheetId',3)>=1&&!ids.has(sheetId),'工作表名、编号重复、隐藏或非正式模板。');
+  const relation=rel.get(id);xf(relation&&relation.kind==='sheet'&&!targets.has(relation.target),'工作表与内部关系不一致。');targets.add(relation.target);ids.add(sheetId);map.set(name,relation.target);
+ }
+ xf(map.size===3,'模板表缺失。');return map;
+}
+function xlsxTextValue(value,where){
+ xf(value.length<=32767&&(value.match(/\n/g)||[]).length<=253,where+' 文本长度或换行超出保真限制。');
+ xf(!value.includes('\r')&&!/_x[0-9a-f]{4}_/i.test(value)&&safe(value),where+' 含 CR/保留Excel转义或非法控制字符；无法保证原值，不导入。');
+ return value;
+}
+function xplainT(n,where){
+ xf(xt(n,'t')&&n.children.length===0,where+' 非简单文本元素。');
+ const space=xa(n,'space',XLSX_XML);xf(space===undefined||space==='preserve',where+' xml:space 不支持。');
+ if(/^[\t\n\r ]|[\t\n\r ]$/.test(n.text))xf(space==='preserve',where+' 首尾文本空白缺明确保留标志。');
+ return n.text;
+}
+function xrich(n,where){
+ xcontainer(n,where);
+ if(n.children.length===1&&xt(n.children[0],'t'))return xlsxTextValue(xplainT(n.children[0],where),where);
+ xf(n.children.length>0&&n.children.every(c=>xt(c,'r')),where+' 仅支持纯文本或明确顺序的文字runs，不支持音标/歧义富文本。');
+ const parts=[];
+ for(const run of n.children){
+  xcontainer(run,where+' run');
+  xf((run.children.length===1&&xt(run.children[0],'t'))||(run.children.length===2&&xt(run.children[0],'rPr')&&xt(run.children[1],'t')),where+' 文本run结构不支持。');
+  if(run.children.length===2){
+   const style=run.children[0];xcontainer(style,where+' run格式');const seen=new Set();
+   for(const q of style.children){xf(q.tag===xmlExpanded(XLSX_NS,q.local)&&['rFont','charset','family','b','i','sz','color'].includes(q.local)&&q.children.length===0&&xmlWhite(q.text)&&!seen.has(q.local),where+' 含歧义或动态的文字run格式。');if(q.local==='i')xbool(xa(q,'val'),where+' 斜体标志');seen.add(q.local);}
+  }
+  parts.push(xplainT(run.children.at(-1),where));
+ }
+ return xlsxTextValue(parts.join(''),where);
+}
+function xlsxShared(docs,graph){
+ const rel=Array.from(graph.get('xl/workbook.xml').values()).find(r=>r.kind==='strings');
+ if(!rel)return {values:[],refs:0,expected:null};
+ const s=docs.get(rel.target);xf(s&&xt(s,'sst'),'共享字符串根元素错误。');xcontainer(s,'共享字符串');
+ xf(s.children.length<=XLSX_LIMITS.strings,'共享字符串数量超限。');
+ const unique=xa(s,'uniqueCount'),count=xa(s,'count');
+ if(unique!==undefined)xf(xint(unique,'uniqueCount',XLSX_LIMITS.strings)===s.children.length,'共享字符串uniqueCount不符。');
+ const values=s.children.map((n,i)=>{xf(xt(n,'si'),'共享字符串含未知项。');return xrich(n,'共享字符串 '+i);});
+ return {values,refs:0,expected:count===undefined?null:xint(count,'共享字符串count',XLSX_LIMITS.strings*4)};
+}
+function xcell(c,where,sst){
+ xcontainer(c,where);
+ let type=xa(c,'t');
+ if(!c.children.length){
+  xf(type===undefined||type==='n'||type==='inlineStr',where+' 空格类型不支持（共享字符串必须有索引）。');return '';
+ }
+ xf(c.children.length===1,where+' 单元格含额外内容（公式/歧义）。');
+ const child=c.children[0];
+ // A style-only blank numeric cell has no real value and is permitted.
+ if((type===undefined||type==='n')&&xt(child,'v')&&child.children.length===0&&child.text==='')return '';
+ if(type==='inlineStr'&&xt(child,'is'))return xrich(child,where);
+ if(type==='s'&&xt(child,'v')){
+  const index=xint(xleaf(child,where),where+' 共享索引',XLSX_LIMITS.strings);
+  xf(index<sst.values.length,where+' 共享字符串索引越界。');sst.refs++;
+  return sst.values[index];
+ }
+ xlsxFail(where+' 实际值不是显式文本 sharedStrings/inlineStr；不能恢复数字、日期、公式或前导零。');
+}
+function xcoord(value,maxRow,maxCol,where){
+ const m=typeof value==='string'?/^([A-J])([1-9][0-9]{0,2})$/.exec(value):null;
+ xf(m,where+' 非支持的单元格坐标。');
+ const col=m[1].charCodeAt(0)-64,row=Number(m[2]);xf(row<=maxRow&&col<=maxCol,where+' 超出模板行列范围。');return {row,col};
+}
+function xlsxComments(docs,rel,where){
+ if(!rel)return;
+ const targets=Array.from(rel.values());xf(targets.length===2&&targets.some(r=>r.kind==='comments')&&targets.some(r=>r.kind==='vml'),where+' 只支持配对的普通模板批注/VML。');
+ const comment=docs.get(targets.find(r=>r.kind==='comments').target);xf(xt(comment,'comments'),'批注结构不支持。');
+ const list=xone(comment,'commentList'),seen=new Set();xcontainer(list,'批注清单');
+ const MC='http://schemas.openxmlformats.org/markup-compatibility/2006',DRAW='http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing';
+ xwalk(comment,(q,parent)=>{
+  if(q.local==='comment')xf(parent===list,'非表头批注结构。');
+  if(q.local==='AlternateContent'){
+   xf(parent&&xt(parent,'comment')&&q.children.length===2&&xmlWhite(q.text),'非普通LO批注位置设置。');
+   const [choice,fallback]=q.children;
+   xf(xt(choice,'Choice',MC)&&xa(choice,'Requires')==='v2'&&choice.ns.get('v2')==='http://schemas.openxmlformats.org/spreadsheetml/2006/main/v2'&&choice.children.length===1&&xmlWhite(choice.text)&&xt(fallback,'Fallback',MC)&&fallback.children.length===0&&xmlWhite(fallback.text),'未知批注替代内容。');
+   const pr=choice.children[0];xf(xt(pr,'commentPr')&&pr.children.length===1&&xmlWhite(pr.text)&&!xbool(xa(pr,'colHidden'),'批注隐藏列')&&!xbool(xa(pr,'rowHidden'),'批注隐藏行'),'批注属性不支持。');
+   const anchor=pr.children[0];xf(xt(anchor,'anchor')&&anchor.children.length===2&&xmlWhite(anchor.text),'批注坐标不支持。');
+   const [from,to]=anchor.children;
+   for(const [a,pn] of [[from,'from'],[to,'to']]){
+    xf(xt(a,pn,DRAW)&&a.children.length===4&&xmlWhite(a.text),'批注坐标结构不明确。');
+    for(const field of ['col','colOff','row','rowOff']){
+     const n=xone(a,field,true,DRAW),value=xleaf(n,'批注坐标');
+     // LO blank template produces small signed drawing offsets (e.g. -105).
+     // Only passive note-layout offsets may be signed, NOT row/column indices.
+     if(field==='colOff'||field==='rowOff')xf(/^-?(0|[1-9][0-9]{0,3})$/.test(value)&&Math.abs(Number(value))<=1024,'被动批注偏移超出支持范围。');
+     else xint(value,'被动批注行列坐标',32);
+    }
+   }
+  }
+ });
+ for(const n of list.children){
+  xf(xt(n,'comment')&&/^[A-J]1$/.test(xa(n,'ref')||'')&&!seen.has(xa(n,'ref')),'仅允许表头普通批注。');seen.add(xa(n,'ref'));
+ }
+ xf(seen.size<=10,'表头批注数量超限。');
+ const vml=docs.get(targets.find(r=>r.kind==='vml').target);xf(vml.tag==='xml','VML不是普通备注结构。');
+ const clients=[],shapes=[];xwalk(vml,(n,parent)=>{if(xt(n,'shape',XLSX_VML)){xf(parent===vml,'VML形状嵌套歧义。');shapes.push(n)}if(xt(n,'ClientData',XLSX_X)){xf(parent&&xt(parent,'shape',XLSX_VML),'VML非普通备注。');clients.push(n)}});xf(shapes.length===clients.length,'VML备注形状数量不符。');
+ xf(clients.length<=10&&clients.length===seen.size,'VML批注数量不一致。');
+ const cells=new Set();
+ for(const n of clients){
+  xf(xa(n,'ObjectType')==='Note','VML仅允许普通备注。');
+  const row=xone(n,'Row',true,XLSX_X),col=xone(n,'Column',true,XLSX_X),index=xint(xleaf(col,'VML列'),'VML列',9);
+  xf(xleaf(row,'VML行')==='0'&&!cells.has(index)&&seen.has(String.fromCharCode(65+index)+'1'),'VML备注必须位于对应表头。');cells.add(index);
+ }
+}
+function xlsxValidation(sheet,name){
+ const validations=xone(sheet,'dataValidations',false);
+ if(!validations)return;
+ xf(name==='正式录入'&&validations.children.length===1&&xa(validations,'count')==='1','仅支持正式页的静态类别下拉。');
+ xcontainer(validations,'类别下拉');const v=validations.children[0];
+ xf(xt(v,'dataValidation')&&xa(v,'type')==='list'&&xa(v,'sqref')==='B2:B501','类别下拉范围/类型不是正式模板。');
+ xcontainer(v,'类别下拉值');const f1=xone(v,'formula1'),f2=xone(v,'formula2',false);
+ xf(v.children.length===(f2?2:1)&&xleaf(f1,'类别常量')==='"自编,节选,改编"'&&(!f2||xleaf(f2,'LO常量')==='0'),'禁止动态校验公式，仅支持原模板常量下拉。');
+}
+function xlsxSheetRows(doc,name,part,docs,graph,sst){
+ xf(xt(doc,'worksheet'),name+' 工作表根结构异常。');xcontainer(doc,name);
+ const allowed=new Set(['sheetPr','dimension','sheetViews','sheetFormatPr','cols','sheetData','dataValidations','mergeCells','printOptions','pageMargins','pageSetup','headerFooter','legacyDrawing']);
+ const seen=new Set();
+ for(const n of doc.children){xf(n.tag===xmlExpanded(XLSX_NS,n.local)&&allowed.has(n.local)&&!seen.has(n.local),name+' 含未知/重复或动态工作表结构。');seen.add(n.local)}
+ const lineage={row:['sheetData'],c:['row'],is:['c'],v:['c'],r:['is'],rPr:['r'],t:['is','r'],mergeCell:['mergeCells'],dataValidation:['dataValidations'],formula1:['dataValidation'],formula2:['dataValidation'],col:['cols'],sheetView:['sheetViews'],pane:['sheetView'],selection:['sheetView']};
+ xwalk(doc,(node,parent)=>{
+  if(!parent)return;
+  if(node.tag===xmlExpanded(XLSX_NS,node.local)){
+   if(allowed.has(node.local))xf(parent===doc,name+' 工作表结构嵌套歧义。');
+   if(own(lineage,node.local))xf(lineage[node.local].includes(parent.local)&&parent.tag===xmlExpanded(XLSX_NS,parent.local),name+' '+node.local+' 数据/公式嵌套歧义。');
+  }
+ });
+ const notes=name==='使用说明',demo=name==='演示10题（仅试用）',maxRow=notes?22:demo?11:501,maxCol=notes?4:10;
+ const dim=xone(doc,'dimension'),dimRef=xa(dim,'ref'),range=typeof dimRef==='string'?dimRef.split(':'):[];
+ xf(range.length===1||range.length===2,name+' 维度无效。');
+ const start=xcoord(range[0],maxRow,maxCol,name+' 维度'),end=xcoord(range.at(-1),maxRow,maxCol,name+' 维度');
+ xf(start.row===1&&start.col===1&&end.row>=1&&end.col>=1,name+' 必须从A1开始。');
+ if(!notes)xf(end.col===10,name+' 维度必须覆盖十列表头。');
+ const format=xone(doc,'sheetFormatPr',false);
+ if(format)xf(!xbool(xa(format,'zeroHeight'),name+' 默认行隐藏'),name+' 隐藏默认行。');
+ const cols=xone(doc,'cols',false),declared=new Set();
+ if(cols){
+  xcontainer(cols,name+' 列定义');for(const c of cols.children){
+   xf(xt(c,'col')&&!c.children.length&&xmlWhite(c.text),name+' 列定义异常。');
+   const from=xint(xa(c,'min'),name+'列起点',maxCol),to=xint(xa(c,'max'),name+'列终点',maxCol);
+   xf(from>=1&&to>=from&&!xbool(xa(c,'hidden'),name+' 隐藏列')&&!(xa(c,'width')!==undefined&&Number(xa(c,'width'))===0),name+' 含隐藏列/超范围列。');
+   for(let i=from;i<=to;i++){xf(!declared.has(i),name+' 列定义重叠。');declared.add(i)}
+  }
+ }
+ const merges=xone(doc,'mergeCells',false);
+ if(!notes)xf(!merges,name+' 数据页禁止任何合并单元格。');
+ else{
+  xf(merges&&xa(merges,'count')===String(XLSX_NOTE_MERGES.length),'模板说明页静态合并结构不符。');
+  xcontainer(merges,name+' 静态合并');
+  const refs=merges.children.map(m=>{xf(xt(m,'mergeCell')&&!m.children.length&&xmlWhite(m.text),'说明页合并结构异常。');return xa(m,'ref')}).sort();
+  xf(JSON.stringify(refs)===JSON.stringify(XLSX_NOTE_MERGES),'模板说明页静态合并范围不符。');
+ }
+ xlsxValidation(doc,name);
+ const legacy=xone(doc,'legacyDrawing',false),rels=graph.get(part);
+ if(legacy){
+  xf(!notes&&rels&&rels.get(xa(legacy,'id',XLSX_REL))?.kind==='vml',name+' VML不是被验证的内部备注。');
+  xlsxComments(docs,rels,name);
+ }else xf(!rels||rels.size===0,name+' 有未对应的工作表关系。');
+ const sd=xone(doc,'sheetData');xcontainer(sd,name+' 数据区域');
+ const grid=Array.from({length:maxRow},()=>Array(maxCol).fill(''));
+ let prev=0;
+ for(const r of sd.children){
+  xf(xt(r,'row'),name+' 数据区含非行元素。');xcontainer(r,name+' 行');
+  const rn=xint(xa(r,'r'),name+' 行号',maxRow);xf(rn>prev&&rn<=end.row&&!xbool(xa(r,'hidden'),name+' 隐藏行')&&!(xa(r,'ht')!==undefined&&Number(xa(r,'ht'))===0),name+' 行号重复/乱序、超出范围或隐藏行。');prev=rn;
+  let lastCol=0;
+  for(const c of r.children){
+   xf(xt(c,'c'),name+' 行含非单元格元素。');
+   const ref=xa(c,'r'),coord=xcoord(ref,maxRow,maxCol,name+' '+ref);
+   xf(coord.row===rn&&coord.col>lastCol&&coord.col<=end.col,name+' '+ref+' 坐标重复/乱序或与行/维度矛盾。');lastCol=coord.col;
+   grid[rn-1][coord.col-1]=xcell(c,name+' '+ref,sst);
+  }
+ }
+ if(notes||demo){xf(JSON.stringify(grid)===JSON.stringify(XLSX_STATIC[name]),name+' 的冻结模板原文字已变化；请使用正式录入页保存用户题目。');return grid}
+ xf(FIELDS.every((k,i)=>grid[0][i]===k),'正式录入首行不是精确十个英文表头（顺序必须一致）。');
+ let last=0;for(let i=1;i<grid.length;i++)if(grid[i].some(x=>x!==''))last=i;
+ for(let i=1;i<=last;i++)xf(grid[i].some(x=>x!==''),'正式录入第 '+(i+1)+' 行是途中空白行，不接受跳过。');
+ return grid.slice(0,last+1);
+}
+function xlsxQuestions(rows,label){
+ xf(rows.length>1,label+' 没有可导入题目；尾部空白预留行已忽略，演示须明确选择。');
+ xf(FIELDS.every((k,i)=>rows[0][i]===k),label+' 十个英文表头不符。');
+ const ids=new Set();
+ return rows.slice(1).map((row,i)=>{
+  const where=label+' 第 '+(i+2)+' 行';
+  const q=Object.fromEntries(FIELDS.map((k,n)=>[k,row[n]]));
+  try{q.tags=strictParse(q.tags)}catch(e){xlsxFail(where+' tags 须为严格 JSON 字符串数组（无标签填 []）：'+e.message)}
+  const result=validateQuestion(q,where);
+  xf(!ids.has(result.id),where+' 题 ID 在工作表内重复：'+result.id);ids.add(result.id);return result;
+ });
+}
+async function parseTemplateXlsx(buffer,mode='formal',isCurrent=()=>true){
+ xf(mode==='formal'||mode==='demo','未知工作表选择。');
+ const zipped=xlsxZipEntries(buffer),docs=new Map(),budget={nodes:0};
+ for(const entry of zipped.entries){
+  xlsxCurrent(isCurrent);const bytes=await xlsxInflate(zipped,entry,isCurrent);const doc=xlsxParseXml(bytes,entry.name,budget);xshape(doc,entry);docs.set(entry.name,doc);
+ }
+ xlsxCurrent(isCurrent);
+ xlsxTypeCheck(docs);const graph=xlsxRelationships(docs),map=xlsxWorkbook(docs,graph),sst=xlsxShared(docs,graph);
+ const rows=new Map();
+ for(const [name,part] of map)rows.set(name,xlsxSheetRows(docs.get(part),name,part,docs,graph,sst));
+ if(sst.expected!==null)xf(sst.expected===sst.refs,'共享字符串引用数量与声明不符。');
+ const label=mode==='formal'?'正式录入':'演示10题（仅试用）';
+ return xlsxQuestions(rows.get(label),label);
+}
+async function readTemplateXlsx(file,mode='formal',isCurrent=()=>true){
+ xf(file&&typeof file.name==='string'&&/\.xlsx$/i.test(file.name),'请选择已交付的正式模板 .xlsx（不支持 .xls、.xlsm 或其他格式）。');
+ xf(Number.isSafeInteger(file.size)&&file.size>0&&file.size<=XLSX_LIMITS.compressed,'压缩文件为空或超过 4 MiB。');
+ const requestedSize=file.size,requestedName=file.name;let bytes;
+ try{bytes=await file.arrayBuffer()}catch(e){xlsxFail('文件读取失败。')}
+ xlsxCurrent(isCurrent);
+ xf(bytes instanceof ArrayBuffer&&bytes.byteLength===requestedSize&&file.size===requestedSize&&file.name===requestedName,'文件字节长度或元数据变化，请重新选择。');
+ return parseTemplateXlsx(bytes,mode,isCurrent);
+}
+
+const API={parseTemplateXlsx,readTemplateXlsx,XLSX_LIMITS,buildDocx,DOCX_LIMITS,samples,MAX_BYTES,MAX,CAP,validateQuestion,strictParse,validateBackup,mergeBackup,parseTSV,validateTSV,mergeTSV,TABLE_SAMPLE,groupKey,groupCounts,chooseOne,bulkSelect,upsert,filterBank,selectedQuestions,buildPaper,standaloneHTML};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;
+if(typeof document==='undefined')return;
+let bank=samples.map(clone), selection=[], editing=null,mode='student',importMode='merge',editOriginal=null;
+const $=id=>document.getElementById(id), controls={id:'qId',kind:'qKind',source:'qSource',originalNo:'qNo',topic:'qTopic',subtype:'qSubtype',stem:'qStem',answer:'qAnswer',explanation:'qExplanation',tags:'qTags'};
+function status(msg,error=false){$('status').textContent=msg;$('status').className='status'+(error?' error':'')}
+function fillOptions(c,values,label){const prev=c.value, first=el(document,'option','',label);first.value='';const options=[first];for(const v of values){const x=el(document,'option','',v);x.value=v;options.push(x)}c.replaceChildren(...options);c.value=values.includes(prev)?prev:''}
+const unique=a=>Array.from(new Set(a));
+function refreshFilters(){
+ fillOptions($('topicFilter'),unique(bank.map(q=>q.topic)),'全部专题');
+ fillOptions($('subtypeFilter'),unique(bank.filter(q=>!$('topicFilter').value||q.topic===$('topicFilter').value).map(q=>q.subtype)),'全部小题型');
+}
+const visible=()=>filterBank(bank,{search:$('search').value,topic:$('topicFilter').value,subtype:$('subtypeFilter').value,kind:$('kindFilter').value});
+function renderBank(){
+ const container=$('results'),qs=visible();container.replaceChildren();
+ $('totalCount').textContent=String(bank.length);$('filterCount').textContent=String(qs.length);$('selectCount').textContent=String(selection.length);
+ if(!qs.length)add(container,el(document,'div','empty','没有符合条件的题目。可清除筛选，或录入新题。'));
+ const chosen=new Set(selection);
+ for(const q of qs){
+  const row=el(document,'article','qcard'+(chosen.has(q.id)?' chosen':''));
+  const cb=el(document,'input','');cb.type='checkbox';cb.checked=chosen.has(q.id);cb.setAttribute('aria-label','选择题目 '+q.id);
+  const main=el(document,'div',''),chips=el(document,'div','chips');
+  add(chips,el(document,'span','chip',q.topic),el(document,'span','chip',q.subtype),el(document,'span','chip kind',q.kind));
+  add(main,chips,el(document,'p','stem',q.stem),el(document,'p','small source',q.source+'｜原题号 '+q.originalNo+'｜ID '+q.id));
+  if(q.tags.length)add(main,el(document,'p','small','错因标签：'+q.tags.join(' · ')));
+  const edit=el(document,'button','','编辑');edit.type='button';edit.setAttribute('aria-label','编辑题目 '+q.id);
+  cb.addEventListener('change',()=>{try{selection=cb.checked?chooseOne(bank,selection,q.id):selection.filter(x=>x!==q.id);renderAll(false);status('已选 '+selection.length+' 题。')}catch(e){cb.checked=false;status(e.message,true)}});
+  edit.addEventListener('click',()=>openEditor(q.id));add(row,cb,main,edit);add(container,row);
+ }
+}
+function renderSelection(){
+ const list=$('selection'),counts=$('groupCounts'),qs=selectedQuestions(bank,selection);list.replaceChildren();counts.replaceChildren();
+ if(!qs.length){add(list,el(document,'div','empty','还未选择题目。勾选题卡或按筛选补选。'));return}
+ for(const [k,n] of groupCounts(bank,selection)){const [topic,sub]=JSON.parse(k);add(counts,el(document,'span','chip',topic+' / '+sub+' '+n+'/10'))}
+ qs.forEach((q,i)=>{const row=el(document,'div','selrow'),body=el(document,'div','grow');add(body,el(document,'b','',(i+1)+'. '+q.originalNo),el(document,'p','',q.topic+' / '+q.subtype+'｜'+q.id));
+  const up=el(document,'button','','↑'),down=el(document,'button','','↓'),remove=el(document,'button','','移除');
+  up.disabled=i===0;down.disabled=i===qs.length-1;for(const [b,label] of [[up,'上移'],[down,'下移'],[remove,'移除']]){b.type='button';b.setAttribute('aria-label',label+' '+q.id)}
+  function swap(j){[selection[i],selection[j]]=[selection[j],selection[i]];renderAll(false);status('选题顺序已调整。')}
+  up.addEventListener('click',()=>swap(i-1));down.addEventListener('click',()=>swap(i+1));remove.addEventListener('click',()=>{selection=selection.filter(id=>id!==q.id);renderAll(false);status('已移除题目 '+q.id+'，题库不变。')});
+  add(row,body,up,down,remove);add(list,row);
+ });
+}
+function title(){const t=$('paperTitle').value.trim();return t&&safe(t)?t:'中学数学练习卷'}
+function renderPreview(){
+ const qs=selectedQuestions(bank,selection);$('studentMode').setAttribute('aria-pressed',String(mode==='student'));$('teacherMode').setAttribute('aria-pressed',String(mode==='teacher'));
+ $('printBtn').disabled=$('downloadPaper').disabled=$('downloadDocx').disabled=!qs.length;const view=$('paper');view.replaceChildren();
+ if(!qs.length){add(view,el(document,'div','empty','选题后将自动排成 '+(mode==='student'?'学生版':'教师版')+' 试卷。'));return}
+ const a=buildPaper(document,title(),mode,qs);view.replaceChildren(...Array.from(a.childNodes));
+}
+function renderAll(refresh=true){
+ if((xlsxPending&&xlsxPending.bank!==bank)||(xlsxJob&&xlsxJob.bank!==bank)||(xlsxQueued&&xlsxQueued.bank!==bank))invalidateXLSX("题库已变化，旧XLSX预览失效；请重新检查。",true);
+ if(refresh)refreshFilters();renderBank();renderSelection();renderPreview()
+}
+function openEditor(id=null){
+ editing=id;const q=id===null?null:bank.find(x=>x.id===id);for(const [k,c] of Object.entries(controls))$(c).value=q?(k==='tags'?q[k].join('\n'):q[k]):k==='kind'?'自编':'';
+ editOriginal=q?{q:clone(q),display:Object.fromEntries(['stem','answer','explanation'].map(k=>[k,$(controls[k]).value]))}:null;
+ $('qId').readOnly=id!==null;$('editor').open=true;$('editorTitle').textContent=id===null?'03 · 人工录入新题':'03 · 编辑已有题目 '+id;
+ $('saveQuestion').textContent=id===null?'确认新增题目':'确认保存修改';$('editNote').textContent='';$('editor').scrollIntoView();(id===null?$('qId'):$('qStem')).focus();
+}
+function closeEditor(){editing=null;editOriginal=null;$('qId').readOnly=false;$('questionForm').reset();$('editor').open=false;$('editorTitle').textContent='03 · 人工录入 / 编辑题目';$('saveQuestion').textContent='确认新增题目';$('editNote').textContent=''}
+$('newQuestion').addEventListener('click',()=>openEditor());$('cancelEdit').addEventListener('click',closeEditor);
+$('questionForm').addEventListener('submit',e=>{e.preventDefault();const q={};for(const [k,c] of Object.entries(controls))q[k]=$(c).value;if(editOriginal)for(const k of ['stem','answer','explanation'])if(q[k]===editOriginal.display[k])q[k]=editOriginal.q[k];const tagText=q.tags.replace(/\r\n/g,'\n');q.tags=tagText===''||tagText==='\n'?[]:(tagText.endsWith('\n')?tagText.slice(0,-1):tagText).split('\n');
+ try{const old=editing;bank=upsert(bank,selection,q,editing);closeEditor();renderAll();status((old===null?'新增':'修改')+'成功：'+q.id+'。请下载备份以保留修改。')}
+ catch(err){$('editNote').textContent=err.message;status(err.message,true)}
+});
+$('search').addEventListener('input',renderBank);$('topicFilter').addEventListener('change',()=>{refreshFilters();renderBank()});for(const id of ['subtypeFilter','kindFilter'])$(id).addEventListener('change',renderBank);
+$('resetFilters').addEventListener('click',()=>{for(const id of ['search','topicFilter','subtypeFilter','kindFilter'])$(id).value='';renderAll();status('已清除筛选。')});
+$('bulkChoose').addEventListener('click',()=>{try{const qs=visible();if(!qs.length){status('当前筛选没有题，不补造。');return}
+ const r=bulkSelect(bank,selection,qs,Number($('targetCount').value));selection=r.selection;renderAll(false);status('本次补选 '+r.added+' 题，合计 '+selection.length+' 题。'+(r.shortages.length?'\n不足：'+r.shortages.map(x=>x.topic+' / '+x.subtype+' '+x.selected+'/'+x.wanted).join('；')+'。不凑数。':''));
+ }catch(e){status(e.message,true)}});
+$('clearSelection').addEventListener('click',()=>{selection=[];renderAll(false);status('已清空选题，题库不变。')});
+$('paperTitle').addEventListener('input',renderPreview);
+$('studentMode').addEventListener('click',()=>{mode='student';renderPreview();status('学生版预览。请检查题干，不要分享工作台。')});
+$('teacherMode').addEventListener('click',()=>{mode='teacher';renderPreview();status('教师版预览，含正确答案与理由。')});
+$('jumpPreview').addEventListener('click',()=>{$('previewPanel').scrollIntoView();$('studentMode').focus()});
+$('printBtn').addEventListener('click',()=>{if(selection.length){renderPreview();window.print()}});
+function download(name,content,mime){const url=URL.createObjectURL(new Blob([content],{type:mime})),a=el(document,'a','');a.href=url;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const stamp=()=>new Date().toISOString().replace(/[-:]/g,'').replace('.','-');
+let tsvRaw=null,tsvPending=null;
+function tsvNote(msg,error=false){$('tsvNote').textContent=msg;$('tsvNote').className='status'+(error?' error':'')}
+function clearTSVReview(){
+ $('tsvReviewPanel').hidden=true;$('tsvReview').hidden=true;$('tsvReviewList').replaceChildren();
+ $('tsvReviewToggle').setAttribute('aria-expanded','false');$('tsvReviewToggle').textContent='查看全部';
+}
+function renderTSVReview(qs){
+ const list=$('tsvReviewList');list.replaceChildren();
+ for(const q of qs){
+  const line=el(document,'li'),chars=Array.from(q.stem);
+  add(line,el(document,'b','','ID '+q.id+'｜原题号 '+q.originalNo),
+   el(document,'p','small','来源：'+q.kind+' · '+q.source),
+   el(document,'p','small','大专题：'+q.topic+'｜小题型：'+q.subtype),
+   el(document,'p','stem','题干：'+chars.slice(0,120).join('')+(chars.length>120?'…（摘要）':'')));
+  add(list,line);
+ }
+ $('tsvReviewPanel').hidden=false;$('tsvReview').hidden=true;
+ $('tsvReviewToggle').setAttribute('aria-expanded','false');$('tsvReviewToggle').textContent='查看全部 '+qs.length+' 道题';
+}
+$('tsvReviewToggle').addEventListener('click',()=>{
+ if(!tsvPending||$('tsvReviewPanel').hidden)return;
+ const expand=$('tsvReview').hidden;
+ $('tsvReview').hidden=!expand;$('tsvReviewToggle').setAttribute('aria-expanded',String(expand));
+ $('tsvReviewToggle').textContent=(expand?'收起全部 ':'查看全部 ')+$('tsvReviewList').childNodes.length+' 道题';
+});
+function invalidateTSV(msg='未预览。请先点击预览 / 检查。',error=false){tsvPending=null;$('tsvCommit').disabled=true;clearTSVReview();tsvNote(msg,error)}
+function setTSV(raw){$('tsvText').value=raw;tsvRaw={raw,display:$('tsvText').value};invalidateTSV()}
+function currentTSV(){const value=$('tsvText').value;return tsvRaw&&tsvRaw.display===value?tsvRaw.raw:value}
+function closeTSV(){$('tsvPanel').hidden=true;tsvRaw=null;$('tsvText').value='';invalidateTSV();}
+$('tsvOpen').addEventListener('click',()=>{$('tsvPanel').hidden=false;$('tsvPanel').scrollIntoView();$('tsvText').focus()});
+$('tsvCancel').addEventListener('click',()=>{closeTSV();status('已取消表格导入，题库及选题保持原状。')});
+$('tsvSample').addEventListener('click',()=>{setTSV(TABLE_SAMPLE);tsvNote('已载入 1 道自编样例文字，原题号 0007。请先预览 / 检查，未修改题库。');$('tsvText').focus()});
+$('tsvText').addEventListener('paste',e=>{
+ if(!e.clipboardData)return;
+ e.preventDefault();
+ const raw=e.clipboardData.getData('text/plain');
+ if(!raw){invalidateTSV('剪贴板没有表格纯文本。请复制包括表头的单元格区域。',true);return}
+ if(new TextEncoder().encode(raw).byteLength>MAX_BYTES){invalidateTSV('表格文本超过 2 MiB，未替换输入框。请分批。',true);return}
+ setTSV(raw);tsvNote('已接收剪贴板纯文本。请点击预览 / 检查。未修改题库。');
+});
+$('tsvText').addEventListener('input',()=>{tsvRaw=null;invalidateTSV('输入文字有变化，以当前浏览器文本为准。请重新预览 / 检查。')});
+$('tsvCheck').addEventListener('click',()=>{
+ invalidateTSV();
+ try{
+  const raw=currentTSV(),added=validateTSV(raw),next=mergeQuestions(bank,added);
+  renderTSVReview(added);tsvPending={raw,bank};$('tsvCommit').disabled=false;
+  const sampleIds=added.slice(0,3).map(q=>q.id+'｜原题号 '+q.originalNo+'｜'+q.source).join('\n');
+  tsvNote('检查通过：可合并 '+added.length+' 道新题；当前 '+bank.length+' 道，合并后 '+next.length+' 道。选题不变。\n前 '+Math.min(3,added.length)+' 道：\n'+sampleIds+'\n请点击查看全部，确认整批的列映射、来源与原题号，再点击确认合并。');
+ }catch(e){invalidateTSV('检查不通过，未合并任何题。'+e.message,true)}
+});
+$('tsvCommit').addEventListener('click',()=>{
+ if(!tsvPending)return;
+ const raw=currentTSV();
+ if(raw!==tsvPending.raw||bank!==tsvPending.bank){invalidateTSV('表格或题库已变化，未合并。请重新预览 / 检查。',true);return}
+ try{
+  const before=bank.length;bank=mergeTSV(bank,raw);closeTSV();renderAll();
+  status('表格导入成功：新增 '+(bank.length-before)+' 道，保留原有 '+before+' 道及 '+selection.length+' 道已选题。请下载 JSON 备份。');
+ }catch(e){invalidateTSV('合并失败，题库及选题保持原状。'+e.message,true)}
+});
+
+let xlsxEpoch=0,xlsxFileRef=null,xlsxPending=null,xlsxJob=null,xlsxQueued=null;
+function xlsxNote(message,error=false){$('xlsxNote').textContent=message;$('xlsxNote').className='status'+(error?' error':'')}
+function clearXLSXReview(){$('xlsxReview').hidden=true;$('xlsxReviewList').replaceChildren();}
+function xlsxButtons(){$('xlsxCheck').disabled=!xlsxFileRef||!!xlsxJob||$('xlsxPanel').hidden;$('xlsxCommit').disabled=!xlsxPending||!!xlsxJob||$('xlsxPanel').hidden;}
+function invalidateXLSX(message='尚未选择文件。题库与选题不变。',error=false){
+ xlsxEpoch++;xlsxPending=null;xlsxQueued=null;clearXLSXReview();xlsxButtons();xlsxNote(message,error);
+}
+function closeXLSX(){
+ $('xlsxPanel').hidden=true;xlsxFileRef=null;$('xlsxFile').value='';$('xlsxSheet').value='formal';invalidateXLSX();
+}
+function renderXLSXReview(qs){
+ const list=$('xlsxReviewList');list.replaceChildren();
+ for(const q of qs){
+  const row=el(document,'li','');
+  // Full batch and all ten fields; no unsafe markup or interpolation into HTML.
+  add(row,el(document,'b','','ID '+q.id+'｜原题号 '+q.originalNo),
+   el(document,'p','stem','kind：'+q.kind+'\nsource：'+q.source+'\noriginalNo：'+q.originalNo+'\ntopic：'+q.topic+'\nsubtype：'+q.subtype),
+   el(document,'p','stem','stem：\n'+q.stem+'\nanswer：\n'+q.answer+'\nexplanation：\n'+q.explanation+'\ntags：'+JSON.stringify(q.tags)));
+  add(list,row);
+ }
+ $('xlsxReview').hidden=false;
+}
+function xlsxJobCurrent(work){
+ return xlsxEpoch===work.epoch&&xlsxFileRef===work.file&&$('xlsxSheet').value===work.mode&&bank===work.bank&&!$('xlsxPanel').hidden;
+}
+async function pumpXLSX(){
+ if(xlsxJob||!xlsxQueued)return;
+ const work=xlsxQueued;xlsxQueued=null;
+ if(!xlsxJobCurrent(work))return;
+ xlsxJob=work;xlsxButtons();xlsxNote('正在读取手选模板并检查所选页。未修改题库或选题。');
+ try{
+  const added=await readTemplateXlsx(work.file,work.mode,()=>xlsxJobCurrent(work));
+  if(!xlsxJobCurrent(work))return;
+  const next=mergeQuestions(bank,added);
+  renderXLSXReview(added);
+  xlsxPending={...work,questions:added};
+  xlsxNote('检查通过：所选「'+(work.mode==='demo'?'演示10题（仅试用）':'正式录入')+'」有 '+added.length+' 道新题；当前 '+bank.length+' 道，合并后 '+next.length+' 道。完整十字段已逐题列出，请核查后明确确认合并；题库与选题尚未修改。');
+ }catch(e){
+  if(xlsxJobCurrent(work))invalidateXLSX('检查不通过，未合并任何题。'+e.message,true);
+ }finally{
+  if(xlsxJob===work)xlsxJob=null;
+  xlsxButtons();
+  if(xlsxQueued)void pumpXLSX();
+ }
+}
+function requestXLSX(){
+ invalidateXLSX('当前文件或页签已变化，旧预览失效。');
+ if(!xlsxFileRef||$('xlsxPanel').hidden){xlsxNote('请选择正式模板文件。');return;}
+ xlsxQueued={file:xlsxFileRef,mode:$('xlsxSheet').value,bank,epoch:xlsxEpoch};
+ if(xlsxJob){xlsxButtons();xlsxNote('上一读取尚未结束；旧结果会丢弃，随后检查当前选择。');return;}
+ return pumpXLSX();
+}
+$('xlsxOpen').addEventListener('click',()=>{$('xlsxPanel').hidden=false;xlsxButtons();$('xlsxPanel').scrollIntoView();$('xlsxFile').focus()});
+$('xlsxCancel').addEventListener('click',()=>{closeXLSX();status('已取消 XLSX 导入，题库及选题保持原状。')});
+$('xlsxFile').addEventListener('click',()=>{invalidateXLSX('已打开选择器，旧XLSX确认失效；若取消选择，可重新检查此前文件。')});
+$('xlsxFile').addEventListener('change',()=>{
+ const file=$('xlsxFile').files&&$('xlsxFile').files[0];$('xlsxFile').value='';
+ xlsxFileRef=file||null;return requestXLSX();
+});
+$('xlsxSheet').addEventListener('change',requestXLSX);
+$('xlsxCheck').addEventListener('click',requestXLSX);
+$('xlsxCommit').addEventListener('click',()=>{
+ if(!xlsxPending||xlsxJob)return;
+ const pending=xlsxPending;
+ if(!xlsxJobCurrent(pending)){invalidateXLSX('文件、页签或题库已变化，未合并；请重新检查。',true);return}
+ try{
+  const added=pending.questions.map((q,i)=>validateQuestion(q,'确认第 '+(i+1)+' 题'));
+  xf(new Set(added.map(q=>q.id)).size===added.length,'确认批次内题 ID 重复。');
+  const before=bank.length,next=mergeQuestions(bank,added);
+  bank=next;closeXLSX();renderAll();
+  status('XLSX 导入成功：新增 '+(bank.length-before)+' 道，原有 '+before+' 道及 '+selection.length+' 道已选题保留；源工作簿未修改。请下载 JSON 备份。');
+ }catch(e){invalidateXLSX('合并失败，题库与选题不变。'+e.message,true)}
+});
+
+$('backupBtn').addEventListener('click',()=>{download('题匠-题库备份-'+stamp()+'.json',JSON.stringify({version:VERSION,questions:bank},null,2),'application/json;charset=utf-8');status('已请求下载 '+bank.length+' 题的 JSON 备份，请确认下载文件存在。')});
+$('importBtn').addEventListener('click',()=>{importMode='merge';$('importFile').click()});
+$('restoreBtn').addEventListener('click',()=>{importMode='restore';$('importFile').click()});
+$('importFile').addEventListener('change',async()=>{const f=$('importFile').files[0],operation=importMode;if(!f)return;try{if(f.size>MAX_BYTES)fail('文件超过 2 MiB。');
+ const bytes=await f.arrayBuffer(),text=new TextDecoder('utf-8',{fatal:true}).decode(bytes),before=bank.length;
+ if(operation==='restore'){
+   const restored=checkedSize(validateBackup(text));
+   if(!window.confirm('将以备份中的 '+restored.length+' 题替换当前内存中的 '+before+' 题，并清空选题。原备份文件不会改变。请先确保当前内容已备份。确认恢复？')){status('已取消恢复，题库及选题保持原状。');return}
+   bank=restored;selection=[];closeEditor();renderAll();status('已恢复 '+bank.length+' 题，选题清空；原备份文件未修改。');
+ }else{bank=mergeBackup(bank,text);renderAll();status('导入 '+(bank.length-before)+' 道新题，原有 '+before+' 道未覆盖；请下载完整新备份。')}
+ }catch(e){status('导入失败，题库保持原状。'+e.message,true)}finally{$('importFile').value=''}});
+$('downloadPaper').addEventListener('click',()=>{if(!selection.length)return;const t=title(),v=mode==='student'?'学生版':'教师版',html=standaloneHTML(document,t,mode,selectedQuestions(bank,selection));
+ download(t.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,60)+'-'+v+'-'+stamp()+'.html',html,'text/html;charset=utf-8');
+ status('已请求下载独立'+v+' HTML，请确认文件存在并双击打开；Ctrl+P 可打印或另存 PDF。')
+});
+$('downloadDocx').addEventListener('click',()=>{
+ if(!selection.length)return;
+ try{
+  const requestedTitle=$('paperTitle').value.trim();docxText(requestedTitle,'试卷标题');
+  const t=title(),v=mode==='student'?'学生版':'教师版',qs=selectedQuestions(bank,selection);
+  if(qs.length!==selection.length)fail('选题不完整或过期，请重新检查选题。');
+  const docx=buildDocx(t,mode,qs),clean=Array.from(t.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')).slice(0,60).join('');
+  download('题匠-'+clean+'-'+v+'-'+stamp()+'.docx',docx,DOCX_MIME);
+  status('已请求下载独立'+v+'纯文字 Word（DOCX）；请在 Word/WPS 等打开检查版式与内容，实际下载和打印需确认。');
+ }catch(e){status('DOCX 未生成：'+e.message+'。独立 HTML 和题库 JSON 仍可下载。',true)}
+});
+renderAll();
+})();
+</script>
+</body>
+</html>
